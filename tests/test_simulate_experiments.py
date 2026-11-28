@@ -1,5 +1,7 @@
 """Small deterministic checks for synthetic scenario construction and summaries."""
 
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -14,6 +16,7 @@ from src.simulate_experiments import (
     conditional_probabilities,
     fixed_assignments,
     marginal_probabilities,
+    render_markdown,
     run_all_scenarios,
     simulate_unadjusted_counts,
 )
@@ -97,6 +100,81 @@ def test_fixed_seed_reproduces_every_small_scenario_exactly():
     assert tuple(first["scenarios"]) == ("A1", "A2", "A3", "B", "C", "D")
     assert first["design"]["shared_control_within_replication"] is True
     assert "SYNTHETIC" in first["label"]
+
+
+@pytest.fixture
+def canonical_results():
+    path = Path(__file__).resolve().parents[1] / "reports/simulation-results.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(
+    ("scenario", "path", "criterion"),
+    [
+        (
+            "A1", ("comparisons", "M - Control", "diagnostic", "status"),
+            "Three unadjusted A/A scenarios with shared Control",
+        ),
+        (
+            "A3", ("holm_fwer", "diagnostic", "status"),
+            "Three unadjusted A/A scenarios with shared Control",
+        ),
+        (
+            "B", ("comparisons", "M - Control", "coverage_diagnostic", "status"),
+            "Known-effect bias and individual Newcombe coverage",
+        ),
+        (
+            "C", ("comparisons", "W - Control", "unadjusted_hc3", "bias_status"),
+            "Predictive-covariate fully interacted Lin/HC3 validation",
+        ),
+        ("D", ("holm_fwer", "diagnostic", "status"), "Adjusted A/A FPR and Holm FWER"),
+    ],
+)
+def test_failed_diagnostic_changes_report_conclusions(
+    canonical_results, scenario, path, criterion
+):
+    diagnostic = canonical_results["scenarios"][scenario]
+    for key in path[:-1]:
+        diagnostic = diagnostic[key]
+    diagnostic[path[-1]] = "REQUIRES_REVIEW"
+
+    report = render_markdown(canonical_results)
+
+    assert "REQUIRES_REVIEW" in report
+    assert f"Diagnostics require review in {scenario}." in report
+    assert f"| {criterion} | Requires review |" in report
+    assert (
+        "| All required scenarios reproducible with diagnostics | Requires review |"
+        in report
+    )
+    assert "CONDITIONAL — REVIEW DIAGNOSTICS" in report
+    assert "All reported diagnostics passed" not in report
+    assert "No required diagnostic is outside" not in report
+    assert "READY FOR INDEPENDENT REVIEW" not in report
+
+
+def test_smoke_report_uses_actual_replication_count():
+    report = render_markdown(run_all_scenarios(replications=3))
+
+    assert report.count("| Rejections / 3 |") == 2
+    assert "Rejections / 2,000" not in report
+    assert "Replications: 3 per scenario" in report
+    assert "Noncanonical smoke run" in report
+    assert "--replications 3" in report
+    assert "ACCEPTANCE PENDING" in report
+    assert "| Met |" not in report
+
+
+def test_alternate_seed_report_keeps_acceptance_pending(canonical_results):
+    canonical_results["design"]["master_seed"] = MASTER_SEED + 1
+
+    report = render_markdown(canonical_results)
+
+    assert "Noncanonical run" in report
+    assert f"--seed {MASTER_SEED + 1}" in report
+    assert "All reported diagnostics passed for this run." in report
+    assert "ACCEPTANCE PENDING" in report
+    assert "| Met |" not in report
 
 
 @pytest.mark.parametrize(

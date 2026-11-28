@@ -2,6 +2,8 @@
 
 > **SYNTHETIC SIMULATION RESULTS — NO HILLSTROM OUTCOMES USED.**
 
+**Frozen acceptance run**
+
 ## Design and methods
 
 Master seed: `20261113`. Replications: 2,000 per scenario. Allocation: Control/M/W = 21,334/21,333/21,333 (64,000 total).
@@ -68,19 +70,19 @@ Regression-adjusted analyses are secondary and do not replace the locked unadjus
 .\.venv\Scripts\python.exe -m src.simulate_experiments
 ```
 
-This command regenerates both this report and `reports/simulation-results.json` from the same calculations. CI runs small deterministic pytest simulations; the 2,000-replication workflow is intentionally separate.
+This command regenerates both this report and `reports/simulation-results.json` from the same calculations. The 2,000-replication acceptance workflow runs separately from CI.
 
 ## Limitations and readiness
 
 These Monte Carlo diagnostics validate implementation behavior under the six specified synthetic DGPs only. They do not validate external validity, business value, real-data quality, or expected precision gain on Hillstrom data. Three-MC-SE bounds are diagnostics, not additional confirmatory tests.
 
-No required diagnostic is outside its frozen bound, and no unresolved statistical or numerical concern was observed.
+All reported diagnostics passed for this run.
 
 ## Issue #3 acceptance checklist
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
-| Seed 20261113, 2,000 replications, 64,000 customers | Met | Design metadata and all scenario denominators |
+| Seed 20261113, 2,000 replications, 64,000 customers | Met | Design metadata and denominators |
 | Three unadjusted A/A scenarios with shared Control | Met | A1–A3 FPR and Holm FWER tables |
 | Known-effect bias and individual Newcombe coverage | Met | Scenario B table |
 | Predictive-covariate fully interacted Lin/HC3 validation | Met | Scenario C table |
@@ -88,8 +90,8 @@ No required diagnostic is outside its frozen bound, and no unresolved statistica
 | MCSEs, three-MC-SE tolerances, bias, coverage, precision, tests | Met | This report, JSON artifact, and pytest suite |
 | Optional nonpredictive-covariate negative control | Optional — deferred | Explicitly out of current required scope |
 | Optional empirical power/MDE supplement | Optional — deferred | Frozen design-based MDE remains unchanged |
-| All required scenarios reproducible with diagnostics | Met | Single documented command and fixed child RNG streams |
-| Shared dependence, individual CIs, and Holm FWER handled correctly | Met | Joint experiments and focused deterministic tests |
-| Adjusted analyses remain secondary; issues investigated | Met | Secondary label retained; no unresolved diagnostic failures |
+| All required scenarios reproducible with diagnostics | Met | Documented command and fixed child RNG streams |
+| Shared dependence, individual CIs, and Holm FWER handled correctly | Met | Joint experiments and tests |
+| Adjusted analyses remain secondary and diagnostics pass | Met | Scenario C and D diagnostics |
 
 **Phase 2 assessment: READY FOR INDEPENDENT REVIEW.** Independent statistical and technical acceptance is required before Issue #4.

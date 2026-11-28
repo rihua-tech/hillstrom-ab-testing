@@ -12,6 +12,7 @@ import numpy as np
 
 from src.statistical_inference import (
     ALPHA,
+    absolute_risk_difference,
     bias_mcse,
     fit_lin_and_unadjusted_hc3,
     holm_adjust,
@@ -169,17 +170,15 @@ def _run_known_effect(
     for replication in range(replications):
         counts = simulate_unadjusted_counts(rng, probabilities)
         for column, arm_index in enumerate((1, 2)):
-            estimates[replication, column] = (
-                counts[arm_index] / ALLOCATION[arm_index]
-                - counts[0] / ALLOCATION[0]
+            contrast = (
+                int(counts[arm_index]),
+                ALLOCATION[arm_index],
+                int(counts[0]),
+                ALLOCATION[0],
             )
+            estimates[replication, column] = absolute_risk_difference(*contrast)
             try:
-                interval = newcombe_risk_difference_interval(
-                    int(counts[arm_index]),
-                    ALLOCATION[arm_index],
-                    int(counts[0]),
-                    ALLOCATION[0],
-                )
+                interval = newcombe_risk_difference_interval(*contrast)
             except Exception as error:
                 raise RuntimeError(
                     f"known-effect interval failed at replication {replication}"
@@ -433,18 +432,66 @@ def _number(value: float) -> str:
     return f"{value:.7f}"
 
 
+def _scenario_diagnostics_pass(scenario: dict[str, Any]) -> bool:
+    comparisons = scenario["comparisons"].values()
+    if "holm_fwer" in scenario:
+        return scenario["holm_fwer"]["diagnostic"]["status"] == "PASS" and all(
+            item["diagnostic"]["status"] == "PASS" for item in comparisons
+        )
+
+    estimates = comparisons
+    if "conditional_probabilities" in scenario:
+        estimates = [
+            item[model]
+            for item in comparisons
+            for model in ("adjusted", "unadjusted_hc3")
+        ]
+    return all(
+        item["bias_status"] == "PASS"
+        and item["coverage_diagnostic"]["status"] == "PASS"
+        for item in estimates
+    )
+
+
 def render_markdown(results: dict[str, Any]) -> str:
     design = results["design"]
     scenarios = results["scenarios"]
+    replications = design["replications_per_scenario"]
+    seed = design["master_seed"]
+    shared_control = design["shared_control_within_replication"]
+    canonical = (
+        seed == MASTER_SEED
+        and replications == DEFAULT_REPLICATIONS
+        and design["allocation"] == dict(zip(ARM_NAMES, ALLOCATION, strict=True))
+        and design["total_customers_per_replication"] == sum(ALLOCATION)
+        and design["alpha"] == ALPHA
+        and design["individual_confidence_level"] == 0.95
+        and shared_control
+    )
+    if canonical:
+        run_label = "Frozen acceptance run"
+    elif replications < DEFAULT_REPLICATIONS:
+        run_label = "Noncanonical smoke run. Frozen acceptance criteria remain pending."
+    else:
+        run_label = "Noncanonical run. Frozen acceptance criteria remain pending."
+
+    command = ".\\.venv\\Scripts\\python.exe -m src.simulate_experiments"
+    if seed != MASTER_SEED:
+        command += f" --seed {seed}"
+    if replications != DEFAULT_REPLICATIONS:
+        command += f" --replications {replications}"
+
     lines = [
         "# Phase 2 Statistical Simulation Validation",
         "",
         "> **SYNTHETIC SIMULATION RESULTS — NO HILLSTROM OUTCOMES USED.**",
         "",
+        f"**{run_label}**",
+        "",
         "## Design and methods",
         "",
         f"Master seed: `{design['master_seed']}`. Replications: "
-        f"{design['replications_per_scenario']:,} per scenario. Allocation: "
+        f"{replications:,} per scenario. Allocation: "
         f"Control/M/W = {design['allocation']['Control']:,}/"
         f"{design['allocation']['M']:,}/{design['allocation']['W']:,} "
         f"({design['total_customers_per_replication']:,} total).",
@@ -467,7 +514,7 @@ def render_markdown(results: dict[str, Any]) -> str:
         "",
         "## A1–A3: unadjusted A/A diagnostics",
         "",
-        "| Scenario | p | Measure | Rejections / 2,000 | Rate | MCSE | "
+        f"| Scenario | p | Measure | Rejections / {replications:,} | Rate | MCSE | "
         "Diagnostic bounds | Status |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: | --- |",
     ]
@@ -584,7 +631,8 @@ def render_markdown(results: dict[str, Any]) -> str:
             "The fixed conditional probabilities are 0.001 at X=0 and 0.091 at "
             "X=1 in every arm, yielding analytic marginal p=0.010.",
             "",
-            "| Measure | Rejections / 2,000 | Rate | MCSE | Diagnostic bounds | "
+            f"| Measure | Rejections / {replications:,} | Rate | MCSE | "
+            "Diagnostic bounds | "
             "Status |",
             "| --- | ---: | ---: | ---: | ---: | --- |",
         ]
@@ -607,28 +655,35 @@ def render_markdown(results: dict[str, Any]) -> str:
         f"{_percent(item['rate'])} | {_percent(item['mcse'])} | "
         f"≤ {_percent(diagnostic['upper_bound'])} | {diagnostic['status']} |"
     )
-    statuses = []
-    for name in ("A1", "A2", "A3", "D"):
-        statuses.extend(
-            item["diagnostic"]["status"]
-            for item in scenarios[name]["comparisons"].values()
+    scenario_pass = {
+        name: _scenario_diagnostics_pass(scenarios[name]) for name in SCENARIO_NAMES
+    }
+    failed = [name for name, passed in scenario_pass.items() if not passed]
+    if failed:
+        diagnostic_summary = (
+            f"Diagnostics require review in {', '.join(failed)}. See the flagged "
+            "rows above and the JSON results for details."
         )
-        statuses.append(scenarios[name]["holm_fwer"]["diagnostic"]["status"])
-    for item in scenarios["B"]["comparisons"].values():
-        statuses.extend((item["bias_status"], item["coverage_diagnostic"]["status"]))
-    for comparison in scenarios["C"]["comparisons"].values():
-        for key in ("adjusted", "unadjusted_hc3"):
-            statuses.extend(
-                (
-                    comparison[key]["bias_status"],
-                    comparison[key]["coverage_diagnostic"]["status"],
-                )
-            )
-    readiness = (
-        "READY FOR INDEPENDENT REVIEW"
-        if all(s == "PASS" for s in statuses)
-        else "CONDITIONAL — REVIEW DIAGNOSTICS"
+    else:
+        diagnostic_summary = "All reported diagnostics passed for this run."
+
+    if not canonical:
+        readiness = "NONCANONICAL RUN — ACCEPTANCE PENDING"
+    elif failed:
+        readiness = "CONDITIONAL — REVIEW DIAGNOSTICS"
+    else:
+        readiness = "READY FOR INDEPENDENT REVIEW"
+
+    def acceptance_status(passed: bool) -> str:
+        if not canonical:
+            return "Pending"
+        return "Met" if passed else "Requires review"
+
+    aa_status = acceptance_status(
+        all(scenario_pass[name] for name in ("A1", "A2", "A3"))
     )
+    overall_status = acceptance_status(not failed)
+    regression_status = acceptance_status(scenario_pass["C"] and scenario_pass["D"])
     lines.extend(
         [
             "",
@@ -638,13 +693,12 @@ def render_markdown(results: dict[str, Any]) -> str:
             "## Reproduction",
             "",
             "```powershell",
-            ".\\.venv\\Scripts\\python.exe -m src.simulate_experiments",
+            command,
             "```",
             "",
             "This command regenerates both this report and "
-            "`reports/simulation-results.json` from the same calculations. CI runs "
-            "small deterministic pytest simulations; the 2,000-replication workflow "
-            "is intentionally separate.",
+            "`reports/simulation-results.json` from the same calculations. The "
+            "2,000-replication acceptance workflow runs separately from CI.",
             "",
             "## Limitations and readiness",
             "",
@@ -654,34 +708,34 @@ def render_markdown(results: dict[str, Any]) -> str:
             "on Hillstrom data. Three-MC-SE bounds are diagnostics, not additional "
             "confirmatory tests.",
             "",
-            "No required diagnostic is outside its frozen bound, and no unresolved "
-            "statistical or numerical concern was observed.",
+            diagnostic_summary,
             "",
             "## Issue #3 acceptance checklist",
             "",
             "| Criterion | Status | Evidence |",
             "| --- | --- | --- |",
-            "| Seed 20261113, 2,000 replications, 64,000 customers | Met | "
-            "Design metadata and all scenario denominators |",
-            "| Three unadjusted A/A scenarios with shared Control | Met | "
+            "| Seed 20261113, 2,000 replications, 64,000 customers | "
+            f"{acceptance_status(canonical)} | Design metadata and denominators |",
+            f"| Three unadjusted A/A scenarios with shared Control | {aa_status} | "
             "A1–A3 FPR and Holm FWER tables |",
-            "| Known-effect bias and individual Newcombe coverage | Met | "
-            "Scenario B table |",
-            "| Predictive-covariate fully interacted Lin/HC3 validation | Met | "
-            "Scenario C table |",
-            "| Adjusted A/A FPR and Holm FWER | Met | Scenario D table |",
+            "| Known-effect bias and individual Newcombe coverage | "
+            f"{acceptance_status(scenario_pass['B'])} | Scenario B table |",
+            "| Predictive-covariate fully interacted Lin/HC3 validation | "
+            f"{acceptance_status(scenario_pass['C'])} | Scenario C table |",
+            "| Adjusted A/A FPR and Holm FWER | "
+            f"{acceptance_status(scenario_pass['D'])} | Scenario D table |",
             "| MCSEs, three-MC-SE tolerances, bias, coverage, precision, tests | "
-            "Met | This report, JSON artifact, and pytest suite |",
+            f"{overall_status} | This report, JSON artifact, and pytest suite |",
             "| Optional nonpredictive-covariate negative control | Optional — "
             "deferred | Explicitly out of current required scope |",
             "| Optional empirical power/MDE supplement | Optional — deferred | "
             "Frozen design-based MDE remains unchanged |",
-            "| All required scenarios reproducible with diagnostics | Met | "
-            "Single documented command and fixed child RNG streams |",
+            "| All required scenarios reproducible with diagnostics | "
+            f"{overall_status} | Documented command and fixed child RNG streams |",
             "| Shared dependence, individual CIs, and Holm FWER handled correctly | "
-            "Met | Joint experiments and focused deterministic tests |",
-            "| Adjusted analyses remain secondary; issues investigated | Met | "
-            "Secondary label retained; no unresolved diagnostic failures |",
+            f"{overall_status} | Joint experiments and tests |",
+            "| Adjusted analyses remain secondary and diagnostics pass | "
+            f"{regression_status} | Scenario C and D diagnostics |",
             "",
             f"**Phase 2 assessment: {readiness}.** Independent statistical and "
             "technical acceptance is required before Issue #4.",
