@@ -1,0 +1,507 @@
+{
+  "primary": {
+    "arms": [
+      {
+        "arm": "Control",
+        "assignment": "No E-Mail",
+        "conversion_rate": 0.005726086548390125,
+        "conversions": 122,
+        "non_conversions": 21184,
+        "randomized": 21306
+      },
+      {
+        "arm": "M",
+        "assignment": "Mens E-Mail",
+        "conversion_rate": 0.01253109306800582,
+        "conversions": 267,
+        "non_conversions": 21040,
+        "randomized": 21307
+      },
+      {
+        "arm": "W",
+        "assignment": "Womens E-Mail",
+        "conversion_rate": 0.008837144059475383,
+        "conversions": 189,
+        "non_conversions": 21198,
+        "randomized": 21387
+      }
+    ],
+    "contrasts": [
+      {
+        "ci_95_individual_high": 0.008640723396917826,
+        "ci_95_individual_low": 0.005014344671481532,
+        "confirmatory_reject": true,
+        "control_arm": "Control",
+        "control_assignment": "No E-Mail",
+        "control_n": 21306,
+        "decision": "statistically_supported_positive_effect",
+        "descriptive_relative_lift": 1.188421876286328,
+        "holm_adjusted_p_value": 3.0484317459461007e-13,
+        "hypothesis": "H1",
+        "raw_p_value": 1.5242158729730503e-13,
+        "risk_difference": 0.006805006519615695,
+        "risk_difference_percentage_points": 0.6805006519615695,
+        "score_statistic": 7.3850277571142815,
+        "treatment_arm": "M",
+        "treatment_assignment": "Mens E-Mail",
+        "treatment_n": 21307
+      },
+      {
+        "ci_95_individual_high": 0.004745471313672931,
+        "ci_95_individual_low": 0.001501657131877008,
+        "confirmatory_reject": true,
+        "control_arm": "Control",
+        "control_assignment": "No E-Mail",
+        "control_n": 21306,
+        "decision": "statistically_supported_positive_effect",
+        "descriptive_relative_lift": 0.5433130436982172,
+        "holm_adjusted_p_value": 0.00015713305889762766,
+        "hypothesis": "H2",
+        "raw_p_value": 0.00015713305889762766,
+        "risk_difference": 0.003111057511085258,
+        "risk_difference_percentage_points": 0.3111057511085258,
+        "score_statistic": 3.779516693688105,
+        "treatment_arm": "W",
+        "treatment_assignment": "Womens E-Mail",
+        "treatment_n": 21387
+      }
+    ]
+  },
+  "total_randomized": 64000,
+  "secondary": {
+    "arms": {
+      "Control": {
+        "visit": {
+          "n": 21306,
+          "count": 2262,
+          "other": 19044,
+          "rate": 0.10616727682343002
+        },
+        "spend": {
+          "n": 21306,
+          "mean": 0.6527893551112361,
+          "sd": 11.588199681271533,
+          "total": 13908.329999999998,
+          "zeros": 21184
+        }
+      },
+      "M": {
+        "visit": {
+          "n": 21307,
+          "count": 3894,
+          "other": 17413,
+          "rate": 0.18275684047496127
+        },
+        "spend": {
+          "n": 21307,
+          "mean": 1.422616511005773,
+          "sd": 17.75420510373683,
+          "total": 30311.690000000002,
+          "zeros": 21040
+        }
+      },
+      "W": {
+        "visit": {
+          "n": 21387,
+          "count": 3238,
+          "other": 18149,
+          "rate": 0.151400383410483
+        },
+        "spend": {
+          "n": 21387,
+          "mean": 1.0772015710478329,
+          "sd": 15.116106470737083,
+          "total": 23038.11,
+          "zeros": 21198
+        }
+      }
+    },
+    "visit": [
+      {
+        "arm": "M",
+        "estimate": 0.07658956365153125,
+        "percentage_points": 7.6589563651531245,
+        "ci": {
+          "low": 0.06995330808373154,
+          "high": 0.08322674127411137
+        },
+        "statistic": 22.485776985492535,
+        "p_value": 5.7190610714777955e-112,
+        "holm_p": 2.2876244285911182e-111,
+        "reject": true
+      },
+      {
+        "arm": "W",
+        "estimate": 0.045233106587052985,
+        "percentage_points": 4.523310658705299,
+        "ci": {
+          "low": 0.03889409535998813,
+          "high": 0.051574342962213596
+        },
+        "statistic": 13.94901728816859,
+        "p_value": 3.189700546547975e-44,
+        "holm_p": 9.569101639643925e-44,
+        "reject": true
+      }
+    ],
+    "spend": [
+      {
+        "arm": "M",
+        "estimate": 0.7698271558945368,
+        "se": 0.14524656024868676,
+        "df": 36671.1579773605,
+        "statistic": 5.300140358411669,
+        "p_value": 1.1638149682254758e-07,
+        "ci": {
+          "low": 0.4851397325684076,
+          "high": 1.0545145792206658
+        },
+        "bootstrap_ci": {
+          "low": 0.4750265330267153,
+          "high": 1.046971475731376
+        },
+        "holm_p": 2.3276299364509516e-07,
+        "reject": true
+      },
+      {
+        "arm": "W",
+        "estimate": 0.4244122159365967,
+        "se": 0.1303328585291912,
+        "df": 40064.88440653067,
+        "statistic": 3.256371576025392,
+        "p_value": 0.0011293971023632497,
+        "ci": {
+          "low": 0.1689567898837787,
+          "high": 0.6798676419894147
+        },
+        "bootstrap_ci": {
+          "low": 0.1710017761498989,
+          "high": 0.687706044835636
+        },
+        "holm_p": 0.0011293971023632497,
+        "reject": true
+      }
+    ],
+    "bootstrap": {
+      "seed": 20261113,
+      "replications": 2000,
+      "rng": "PCG64",
+      "arm_order": [
+        "Control",
+        "M",
+        "W"
+      ],
+      "quantile_method": "linear"
+    }
+  },
+  "lin": {
+    "preprocessing": {
+      "features": [
+        "log1p(history)",
+        "recency",
+        "newbie",
+        "mens",
+        "womens",
+        "channel=Phone",
+        "channel=Web",
+        "zip_code=Surburban",
+        "zip_code=Urban"
+      ],
+      "reference_levels": {
+        "channel": "Multichannel",
+        "zip_code": "Rural"
+      },
+      "imputation_medians": {}
+    },
+    "contrasts": [
+      {
+        "arm": "M",
+        "adjusted": {
+          "estimate": 0.006787934278810723,
+          "standard_error": 0.0009193737880861512,
+          "ci_low": 0.004985994765831707,
+          "ci_high": 0.00858987379178974,
+          "p_value": 1.5451229042421455e-13
+        },
+        "unadjusted": {
+          "estimate": 0.0068050065196145065,
+          "standard_error": 0.0009208943964455848,
+          "ci_low": 0.00500008666901641,
+          "ci_high": 0.008609926370212604,
+          "p_value": 1.4731292655147713e-13
+        },
+        "variance_reduction": 0.003299733233920299
+      },
+      {
+        "arm": "W",
+        "adjusted": {
+          "estimate": 0.0031302549859668753,
+          "standard_error": 0.0008232934593367085,
+          "ci_low": 0.0015166294569595351,
+          "ci_high": 0.004743880514974215,
+          "p_value": 0.00014346710526109898
+        },
+        "unadjusted": {
+          "estimate": 0.003111057511085249,
+          "standard_error": 0.0008226963402129799,
+          "ci_low": 0.0014986023140548972,
+          "ci_high": 0.004723512708115601,
+          "p_value": 0.00015586239502319153
+        },
+        "variance_reduction": -0.0014521416743509263
+      }
+    ]
+  },
+  "moderators": {
+    "history_median": 158.11,
+    "interactions": [
+      {
+        "moderator": "newbie",
+        "arm": "M",
+        "estimate": 0.0011891722867200403,
+        "standard_error": 0.0018427995541419515,
+        "ci_low": -0.002422648470124654,
+        "ci_high": 0.004800993043564735,
+        "p_value": 0.5187279638067606,
+        "holm_p": 1.0,
+        "reject": false
+      },
+      {
+        "moderator": "newbie",
+        "arm": "W",
+        "estimate": 0.004340482754912713,
+        "standard_error": 0.0016460259862096838,
+        "ci_low": 0.0011143311043247091,
+        "ci_high": 0.007566634405500716,
+        "p_value": 0.008365598056548573,
+        "holm_p": 0.02706411181542991,
+        "reject": true
+      },
+      {
+        "moderator": "history",
+        "arm": "M",
+        "estimate": 0.00499159743738301,
+        "standard_error": 0.0018431789502326736,
+        "ci_low": 0.0013790330778646253,
+        "ci_high": 0.008604161796901395,
+        "p_value": 0.006766027953857477,
+        "holm_p": 0.02706411181542991,
+        "reject": true
+      },
+      {
+        "moderator": "history",
+        "arm": "W",
+        "estimate": 4.317020590959646e-05,
+        "standard_error": 0.0016446876454251677,
+        "ci_low": -0.003180358344941715,
+        "ci_high": 0.003266698756760908,
+        "p_value": 0.9790593149811246,
+        "holm_p": 1.0,
+        "reject": false
+      }
+    ],
+    "subgroups": [
+      {
+        "moderator": "newbie",
+        "label": "Existing",
+        "arms": {
+          "Control": {
+            "n": 10611,
+            "count": 82,
+            "other": 10529,
+            "rate": 0.007727829610781264
+          },
+          "M": {
+            "n": 10621,
+            "count": 148,
+            "other": 10473,
+            "rate": 0.013934657753507202
+          },
+          "W": {
+            "n": 10624,
+            "count": 92,
+            "other": 10532,
+            "rate": 0.008659638554216868
+          }
+        },
+        "effects": [
+          {
+            "arm": "M",
+            "estimate": 0.006206828142725938,
+            "percentage_points": 0.6206828142725938,
+            "ci": {
+              "low": 0.0034356693135454835,
+              "high": 0.00904533745457752
+            }
+          },
+          {
+            "arm": "W",
+            "estimate": 0.0009318089434356032,
+            "percentage_points": 0.09318089434356032,
+            "ci": {
+              "low": -0.0015120874793225873,
+              "high": 0.003388731729489369
+            }
+          }
+        ]
+      },
+      {
+        "moderator": "newbie",
+        "label": "New",
+        "arms": {
+          "Control": {
+            "n": 10695,
+            "count": 40,
+            "other": 10655,
+            "rate": 0.0037400654511453952
+          },
+          "M": {
+            "n": 10686,
+            "count": 119,
+            "other": 10567,
+            "rate": 0.011136065880591428
+          },
+          "W": {
+            "n": 10763,
+            "count": 97,
+            "other": 10666,
+            "rate": 0.009012357149493635
+          }
+        },
+        "effects": [
+          {
+            "arm": "M",
+            "estimate": 0.007396000429446033,
+            "percentage_points": 0.7396000429446034,
+            "ci": {
+              "low": 0.005129785018370676,
+              "high": 0.00978450075640442
+            }
+          },
+          {
+            "arm": "W",
+            "estimate": 0.00527229169834824,
+            "percentage_points": 0.5272291698348239,
+            "ci": {
+              "low": 0.0031656633696004366,
+              "high": 0.007476967679456921
+            }
+          }
+        ]
+      },
+      {
+        "moderator": "history",
+        "label": "Low history",
+        "arms": {
+          "Control": {
+            "n": 10715,
+            "count": 45,
+            "other": 10670,
+            "rate": 0.004199720018665422
+          },
+          "M": {
+            "n": 10689,
+            "count": 91,
+            "other": 10598,
+            "rate": 0.008513425016371971
+          },
+          "W": {
+            "n": 10597,
+            "count": 77,
+            "other": 10520,
+            "rate": 0.0072662074171935456
+          }
+        },
+        "effects": [
+          {
+            "arm": "M",
+            "estimate": 0.004313704997706549,
+            "percentage_points": 0.4313704997706549,
+            "ci": {
+              "low": 0.002197514586657802,
+              "high": 0.006512619230235193
+            }
+          },
+          {
+            "arm": "W",
+            "estimate": 0.0030664873985281234,
+            "percentage_points": 0.3066487398528123,
+            "ci": {
+              "low": 0.0010420372698749076,
+              "high": 0.005159544531624329
+            }
+          }
+        ]
+      },
+      {
+        "moderator": "history",
+        "label": "High history",
+        "arms": {
+          "Control": {
+            "n": 10591,
+            "count": 77,
+            "other": 10514,
+            "rate": 0.007270323859881031
+          },
+          "M": {
+            "n": 10618,
+            "count": 176,
+            "other": 10442,
+            "rate": 0.016575626294970804
+          },
+          "W": {
+            "n": 10790,
+            "count": 112,
+            "other": 10678,
+            "rate": 0.010379981464318814
+          }
+        },
+        "effects": [
+          {
+            "arm": "M",
+            "estimate": 0.009305302435089773,
+            "percentage_points": 0.9305302435089773,
+            "ci": {
+              "low": 0.006412638574264596,
+              "high": 0.012289738738540185
+            }
+          },
+          {
+            "arm": "W",
+            "estimate": 0.003109657604437783,
+            "percentage_points": 0.31096576044377827,
+            "ci": {
+              "low": 0.000597747503173751,
+              "high": 0.00565619840014627
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "analysis": {
+    "frozen_plan_tag": "plan-v1.1",
+    "frozen_plan_commit": "258866fd23f3b82c07827f55bd0f37467d941295",
+    "accepted_primary_commit": "df37fd645ba8ca7a3221bcfbdc9d1a2abbce23f4",
+    "dataset_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+    "alpha": 0.05,
+    "holm_families": {
+      "primary": [
+        "M conversion",
+        "W conversion"
+      ],
+      "secondary": [
+        "M visit",
+        "W visit",
+        "M spend",
+        "W spend"
+      ],
+      "moderators": [
+        "M newbie",
+        "W newbie",
+        "M history",
+        "W history"
+      ]
+    }
+  }
+}

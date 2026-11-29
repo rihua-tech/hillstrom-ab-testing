@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="457" viewBox="0 0 860 457" role="img" aria-labelledby="title desc">
+<title id="title">Conversion by subgroup</title>
+<desc id="desc">Descriptive · Newcombe. Individual 95% intervals. Email minus no-email Control. Units: Percentage points.</desc>
+<rect width="860" height="457" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="24" fill="#142943" font-weight="700" text-anchor="start">Conversion by subgroup</text>
+<text x="24" y="59" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Descriptive · Newcombe · Individual 95% intervals · Email minus Control</text>
+<text x="623" y="84" font-size="13" fill="#293d54" font-weight="600" text-anchor="start">Estimate [95% interval]</text>
+<path d="M 260 391 H 601" stroke="#9aaaba"/>
+<path d="M 313.710 95 V 391" stroke="#647991" stroke-dasharray="4 4"/>
+<path d="M 313.710 391 v 5" stroke="#647991"/>
+<text x="313.710" y="411" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M 260.000 391 v 5" stroke="#647991"/>
+<text x="260.000" y="411" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">-0.25</text>
+<path d="M 430.500 391 v 5" stroke="#647991"/>
+<text x="430.500" y="411" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.54</text>
+<path d="M 515.750 391 v 5" stroke="#647991"/>
+<text x="515.750" y="411" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.93</text>
+<path d="M 601.000 391 v 5" stroke="#647991"/>
+<text x="601.000" y="411" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">1.33</text>
+<text x="24" y="119" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Existing · Mens email</text>
+<g data-estimate="0.6206828142725938" data-low="0.34356693135454835" data-high="0.904533745457752">
+<path d="M 388.170 114 H 509.746 M 388.170 109 v 10 M 509.746 109 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="448.228" cy="114" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="119" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.6207 [+0.3436, +0.9045]</text>
+<text x="24" y="156" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Existing · Womens email</text>
+<g data-estimate="0.09318089434356032" data-low="-0.15120874793225875" data-high="0.3388731729489369">
+<path d="M 280.939 151 H 387.153 M 280.939 146 v 10 M 387.153 146 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="333.904" cy="151" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="156" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.0932 [-0.1512, +0.3389]</text>
+<text x="24" y="193" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">New · Mens email</text>
+<g data-estimate="0.7396000429446034" data-low="0.5129785018370676" data-high="0.978450075640442">
+<path d="M 424.886 188 H 525.766 M 424.886 183 v 10 M 525.766 183 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="474.001" cy="188" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="193" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.7396 [+0.5130, +0.9785]</text>
+<text x="24" y="230" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">New · Womens email</text>
+<g data-estimate="0.5272291698348239" data-low="0.31656633696004366" data-high="0.7476967679456921">
+<path d="M 382.318 225 H 475.756 M 382.318 220 v 10 M 475.756 220 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="427.974" cy="225" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="230" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.5272 [+0.3166, +0.7477]</text>
+<text x="24" y="267" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Low history · Mens email</text>
+<g data-estimate="0.4313704997706549" data-low="0.2197514586657802" data-high="0.6512619230235193">
+<path d="M 361.336 262 H 454.856 M 361.336 257 v 10 M 454.856 257 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="407.199" cy="262" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="267" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.4314 [+0.2198, +0.6513]</text>
+<text x="24" y="304" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Low history · Womens email</text>
+<g data-estimate="0.3066487398528123" data-low="0.10420372698749075" data-high="0.5159544531624329">
+<path d="M 336.293 299 H 425.531 M 336.293 294 v 10 M 425.531 294 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="380.169" cy="299" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="304" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.3066 [+0.1042, +0.5160]</text>
+<text x="24" y="341" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">High history · Mens email</text>
+<g data-estimate="0.9305302435089773" data-low="0.6412638574264596" data-high="1.2289738738540186">
+<path d="M 452.689 336 H 580.061 M 452.689 331 v 10 M 580.061 331 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="515.381" cy="336" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="341" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.9305 [+0.6413, +1.2290]</text>
+<text x="24" y="378" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">High history · Womens email</text>
+<g data-estimate="0.31096576044377827" data-low="0.0597747503173751" data-high="0.565619840014627">
+<path d="M 326.664 373 H 436.295 M 326.664 368 v 10 M 436.295 368 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="381.104" cy="373" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="378" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.3110 [+0.0598, +0.5656]</text>
+<text x="430" y="440" font-size="14" fill="#293d54" font-weight="400" text-anchor="middle">Percentage points</text>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="235" viewBox="0 0 860 235" role="img" aria-labelledby="title desc">
+<title id="title">Website visits</title>
+<desc id="desc">Exploratory · Newcombe. Individual 95% intervals. Email minus no-email Control. Units: Percentage points.</desc>
+<rect width="860" height="235" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="24" fill="#142943" font-weight="700" text-anchor="start">Website visits</text>
+<text x="24" y="59" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Exploratory · Newcombe · Individual 95% intervals · Email minus Control</text>
+<text x="623" y="84" font-size="13" fill="#293d54" font-weight="600" text-anchor="start">Estimate [95% interval]</text>
+<path d="M 260 169 H 601" stroke="#9aaaba"/>
+<path d="M 280.939 95 V 169" stroke="#647991" stroke-dasharray="4 4"/>
+<path d="M 280.939 169 v 5" stroke="#647991"/>
+<text x="280.939" y="189" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M 345.250 169 v 5" stroke="#647991"/>
+<text x="345.250" y="189" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">1.79</text>
+<path d="M 430.500 169 v 5" stroke="#647991"/>
+<text x="430.500" y="189" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">4.16</text>
+<path d="M 515.750 169 v 5" stroke="#647991"/>
+<text x="515.750" y="189" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">6.53</text>
+<path d="M 601.000 169 v 5" stroke="#647991"/>
+<text x="601.000" y="189" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">8.91</text>
+<text x="24" y="119" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email</text>
+<g data-estimate="7.6589563651531245" data-low="6.995330808373154" data-high="8.322674127411137">
+<path d="M 532.356 114 H 580.061 M 532.356 109 v 10 M 580.061 109 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="556.207" cy="114" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="119" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+7.6590 [+6.9953, +8.3227]</text>
+<text x="24" y="156" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email</text>
+<g data-estimate="4.523310658705299" data-low="3.8894095359988134" data-high="5.15743429622136">
+<path d="M 420.727 151 H 466.300 M 420.727 146 v 10 M 466.300 146 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="443.510" cy="151" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="156" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+4.5233 [+3.8894, +5.1574]</text>
+<text x="430" y="218" font-size="14" fill="#293d54" font-weight="400" text-anchor="middle">Percentage points</text>
+</g>
+</svg>
