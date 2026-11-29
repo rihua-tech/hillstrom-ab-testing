@@ -329,5 +329,9 @@ for the executed checks, review decisions, and remaining limitations.
 GitHub Actions CI passed on the reviewed PR #8 baseline commit
 `fe983d048c9fe296b294645373d5841307e20eac`.
 [Run 46101423558](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46101423558)
-records that result. CI for the supplemental changes remains pending until
-they are committed and pushed.
+records that result. The supplemental checks subsequently passed on final PR #8
+head `ea3234e9ca349dac302dc2fb0952f28128a41af7` in
+[push CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103845786)
+and [PR CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103848913).
+[Post-merge CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46106179978)
+passed on merge commit `4b4ae7bedd40a38e75259c848a93f4e48bbc69e4`.

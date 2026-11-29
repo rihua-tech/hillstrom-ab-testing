@@ -188,7 +188,7 @@ def reconcile_primary_summaries_sqlite(
     expected_total: int = EXPECTED_TOTAL,
     expected_arm_sizes: dict[str, int] | None = PHASE1_ARM_SIZES,
 ) -> tuple[ArmSummary, ...]:
-    """Independently aggregate the projected fields with SQLite GROUP BY."""
+    """Re-aggregate the projected fields in SQLite using shared CSV validation."""
     connection = sqlite3.connect(":memory:")
     try:
         connection.execute(
@@ -352,7 +352,7 @@ def run_primary_analysis(
         alpha=alpha,
         total_randomized=sum(item.randomized for item in primary),
         reconciliation_method=(
-            "Independent SQLite GROUP BY over projected segment and conversion"
+            "SQLite GROUP BY over projected segment and conversion"
         ),
         reconciliation_exact=True,
     )
@@ -479,10 +479,11 @@ def render_markdown(document: dict[str, Any]) -> str:
             "",
             f"The statistical authority is `{metadata['frozen_plan_tag']}` at "
             f"`{metadata['frozen_plan_commit']}`. The dataset SHA-256 is "
-            f"`{metadata['dataset_sha256']}`. Issues #2 and #3 were accepted "
-            "before outcome access; the repeated Phase 1.7 gates passed. The "
-            "accepted duplicate-profile condition remains a documented `REVIEW`, "
-            "not a `HOLD`, and no records were removed.",
+            f"`{metadata['dataset_sha256']}`. The primary CLI checks that checksum, "
+            "validates assignment and conversion, and reconciles denominators and "
+            "purchase counts. The [dated analysis log](analysis-log.md) records "
+            "Issues #2 and #3 acceptance, the separate Phase 1.7 rerun, and its "
+            "accepted duplicate-profile REVIEW.",
             "",
             "## Arm-level conversion summary",
             "",
@@ -519,13 +520,13 @@ def render_markdown(document: dict[str, Any]) -> str:
             "",
             "## Numerical reconciliation",
             "",
-            f"The primary CSV aggregation and a second {reconciliation['method']} "
-            f"agreed exactly on all arm denominators and purchase counts. The "
-            f"reconciled total was {reconciliation['total_randomized']:,}. Effect "
-            "directions, probability/percentage-point units, score-test outputs, "
-            "individual confidence intervals, the two-test Holm adjustment, and "
-            "decision labels were checked before publication. This is an internal "
-            "numerical cross-check, not an independent external review.",
+            f"The primary Python aggregation and {reconciliation['method']} "
+            "agreed exactly on all arm denominators and purchase counts. The "
+            f"reconciled total was {reconciliation['total_randomized']:,}. "
+            "Both paths share the standard-library CSV parser and input validation. "
+            "The [dated analysis log](analysis-log.md) records the separate "
+            "pre-publication calculation checks and the independent Stage A review "
+            "using pandas' C parser and separate mathematical calculations.",
             "",
             "## Limitations",
             "",
@@ -544,13 +545,21 @@ def render_markdown(document: dict[str, Any]) -> str:
             "",
             "## Reproduction",
             "",
+            "Use the Phase 1.7 recipe separately before inference. For a verification "
+            "run, write both outputs to a fresh temporary directory.",
+            "",
             "```powershell",
-            ".\\.venv\\Scripts\\python.exe -m src.analyze_primary_effects",
-            ".\\.venv\\Scripts\\python.exe -m pytest",
+            "$stageA = Join-Path ([IO.Path]::GetTempPath()) "
+            "('hillstrom-' + [guid]::NewGuid())",
+            "$json = Join-Path $stageA 'primary-inference-results.json'",
+            "$report = Join-Path $stageA 'primary-inference.md'",
+            ".\\.venv\\Scripts\\python.exe -m src.analyze_primary_effects `",
+            "    --analysis-date 2026-11-29 --json-path $json --report-path $report",
             "```",
             "",
             "Stage A is complete. Stage B requires separate approval and was not "
-            "performed.",
+            "performed in the Stage A workflow. The later approval and supporting "
+            "analyses are documented in the [Stage B report](supporting-inference.md).",
             "",
         ]
     )

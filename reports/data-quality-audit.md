@@ -228,8 +228,12 @@ They leave field validity and the existing `HOLD` criteria unchanged.
   correctness and research integrity passed. GitHub Actions CI passed on the
   reviewed PR #8 baseline `fe983d048c9fe296b294645373d5841307e20eac`.
   [Run 46101423558](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46101423558)
-  records that result. CI for the supplemental changes remains pending until
-  they are committed and pushed.
+  records that result. The supplemental checks subsequently passed on final PR #8
+  head `ea3234e9ca349dac302dc2fb0952f28128a41af7` in
+  [push CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103845786)
+  and [PR CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103848913).
+  [Post-merge CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46106179978)
+  passed on merge commit `4b4ae7bedd40a38e75259c848a93f4e48bbc69e4`.
 
 ### Issue #2 acceptance
 
@@ -243,5 +247,5 @@ They leave field validity and the existing `HOLD` criteria unchanged.
 | Pre-treatment balance | Met. All seven covariates and three pairwise contrasts were evaluated with no review flags. |
 | Independent SQL counts, audit decisions, reproducible tests | Met. All count differences were zero, the discrepancy tests passed, and the independent reviewer reproduced the counts with pandas' C parser. The Python and SQL paths share the standard-library Python CSV parser. |
 | Provenance, checksum, terms status, and protection documented | Met. The raw CSV is local and ignored. |
-| Reproducible Python/SQL diagnostics, transparent exceptions, passing CI | Baseline CI passed. Local diagnostics, Ruff, and all 64 tests passed with the supplemental checks. Supplemental CI is pending. |
+| Reproducible Python/SQL diagnostics, transparent exceptions, passing CI | Met. Baseline CI passed, followed by local diagnostics, Ruff, and all 64 tests with the supplemental checks. Final-head and post-merge CI subsequently passed. |
 | SRM/balance gates reviewed with outcome protection | Met in local self-review. Outputs contained assignment and pre-treatment diagnostics plus permitted pooled quality counts. |

@@ -79,7 +79,7 @@
   ],
   "reconciliation": {
     "exact_match": true,
-    "method": "Independent SQLite GROUP BY over projected segment and conversion",
+    "method": "SQLite GROUP BY over projected segment and conversion",
     "total_randomized": 64000
   },
   "scope": {

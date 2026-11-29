@@ -3,8 +3,8 @@
 **Dataset:** Hillstrom / MineThatData Email Marketing Experiment (~64,000 randomized customers; three arms)  
 **Focus:** Randomized experimentation, statistical inference, causal ITT estimates, and business decision-making  
 **Stack (implementation phases):** Python, SQL, pandas, SciPy, statsmodels  
-**Project status:** Phases 0–2 are complete. Issue #4 Stage A primary conversion
-inference is implemented and awaits independent review; Stage B has not begun.
+**Project status:** Phases 0–2 and Issue #4 inference are implemented. Stage A
+is accepted and the full inference package awaits consolidated review.
 
 ## Business question
 
@@ -34,11 +34,11 @@ Read **[`01-experiment-analysis-plan.md`](01-experiment-analysis-plan.md)** for 
 | --- | --- | --- |
 | `01-experiment-analysis-plan.md` | Pre-specified plan + versioned pre-arm-level-outcome amendment | v1.0 and v1.1 committed; v1.1 tagged |
 | `data/README.md` | Provenance policy; no dataset included | Present |
-| `src/` | Reusable validation and inference modules | Phases 1–2 + Stage A implemented |
-| `tests/` | Unit and deterministic simulation tests | Phases 1–2 + Stage A implemented |
+| `src/` | Reusable validation and inference modules | Issue #4 implemented |
+| `tests/` | Unit and deterministic simulation tests | Synthetic fixtures only |
 | `sql/` | Independent data-quality reconciliation | Phase 1 implemented |
-| `reports/` | Audit, validation, and primary inference reports | Stage A implemented |
-| `figures/` | Future final result figures | Empty |
+| `reports/` | Audit, validation, and inference reports | Stages A and B |
+| `figures/` | Reproducible effect-size SVGs | Five figures |
 | `.gitignore`, `.editorconfig` | Minimal project hygiene | Present |
 
 ## Phase 2 synthetic validation
@@ -63,9 +63,9 @@ Reproduce the full 2,000-replication workflow separately from CI:
 **Phases 1–2:** Data validation/SRM and synthetic simulation validation are
 complete and accepted.
 
-**Phase 3:** Stage A primary conversion inference is complete and awaiting
-independent review. Stage B secondary outcomes, adjustment, and subgroup work
-requires separate approval and has not begun.
+**Phase 3:** Stage A was accepted at `df37fd6`. Stage B completes the secondary
+outcomes, Lin/HC3 adjustment, and prespecified moderator analyses. Draft PR #10
+awaits consolidated independent review.
 
 **Phases 4–5 (not started):** Business memo → reproducible portfolio release.
 Each phase requires review before moving forward. The project stops at portfolio
@@ -81,15 +81,22 @@ No raw data were downloaded or analyzed in Phase 0. Phase 1 later documented
 the local artifact's source, timestamp, usage-terms status, and SHA-256. Raw data
 remain intentionally excluded from the repository.
 
-## Reproducing Stage A
+## Inference results and reproduction
 
-With the checksum-verified raw CSV at the documented ignored path, run:
+See the [Stage A primary report](reports/primary-inference.md), the
+[Stage B supporting report](reports/supporting-inference.md), and the
+[analysis log](reports/analysis-log.md). Both reports give regeneration commands.
+Run the [Phase 1.7 checks](data/README.md#phase-17--full-local-phase-1-workflow)
+first. To verify Stage A with its original date and temporary output paths:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.analyze_primary_effects
-.\.venv\Scripts\python.exe -m pytest
+$stageA = Join-Path ([IO.Path]::GetTempPath()) ('hillstrom-' + [guid]::NewGuid())
+$json = Join-Path $stageA 'primary-inference-results.json'
+$report = Join-Path $stageA 'primary-inference.md'
+.\.venv\Scripts\python.exe -m src.analyze_primary_effects `
+    --analysis-date 2026-11-29 --json-path $json --report-path $report
 ```
 
-See the [primary inference report](reports/primary-inference.md),
-[machine-readable results](reports/primary-inference-results.json), and
-[analysis log](reports/analysis-log.md). Stage B was not performed.
+The [Stage A JSON](reports/primary-inference-results.json),
+[Stage B JSON](reports/supporting-inference-results.json), and
+[effect figures](figures/) accompany the reports.

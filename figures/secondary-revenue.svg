@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="309" viewBox="0 0 860 309" role="img" aria-labelledby="title desc">
+<title id="title">Revenue per customer</title>
+<desc id="desc">Exploratory · Welch and bootstrap. Individual 95% intervals. Email minus no-email Control. Units: USD per randomized customer.</desc>
+<rect width="860" height="309" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="24" fill="#142943" font-weight="700" text-anchor="start">Revenue per customer</text>
+<text x="24" y="59" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Exploratory · Welch and bootstrap · Individual 95% intervals · Email minus Control</text>
+<text x="623" y="84" font-size="13" fill="#293d54" font-weight="600" text-anchor="start">Estimate [95% interval]</text>
+<path d="M 260 243 H 601" stroke="#9aaaba"/>
+<path d="M 280.939 95 V 243" stroke="#647991" stroke-dasharray="4 4"/>
+<path d="M 280.939 243 v 5" stroke="#647991"/>
+<text x="280.939" y="263" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M 345.250 243 v 5" stroke="#647991"/>
+<text x="345.250" y="263" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.23</text>
+<path d="M 430.500 243 v 5" stroke="#647991"/>
+<text x="430.500" y="263" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.53</text>
+<path d="M 515.750 243 v 5" stroke="#647991"/>
+<text x="515.750" y="263" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.83</text>
+<path d="M 601.000 243 v 5" stroke="#647991"/>
+<text x="601.000" y="263" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">1.13</text>
+<text x="24" y="119" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email · Welch</text>
+<g data-estimate="0.7698271558945368" data-low="0.4851397325684076" data-high="1.0545145792206658">
+<path d="M 418.553 114 H 580.061 M 418.553 109 v 10 M 580.061 109 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="499.307" cy="114" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="119" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.7698 [+0.4851, +1.0545]</text>
+<text x="24" y="156" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email · Bootstrap</text>
+<g data-estimate="0.7698271558945368" data-low="0.4750265330267153" data-high="1.046971475731376">
+<path d="M 415.684 151 H 577.922 M 415.684 146 v 10 M 577.922 146 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="499.307" cy="151" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="156" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.7698 [+0.4750, +1.0470]</text>
+<text x="24" y="193" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email · Welch</text>
+<g data-estimate="0.4244122159365967" data-low="0.1689567898837787" data-high="0.6798676419894147">
+<path d="M 328.865 188 H 473.789 M 328.865 183 v 10 M 473.789 183 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="401.327" cy="188" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="193" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.4244 [+0.1690, +0.6799]</text>
+<text x="24" y="230" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email · Bootstrap</text>
+<g data-estimate="0.4244122159365967" data-low="0.1710017761498989" data-high="0.687706044835636">
+<path d="M 329.445 225 H 476.013 M 329.445 220 v 10 M 476.013 220 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="401.327" cy="225" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="230" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.4244 [+0.1710, +0.6877]</text>
+<text x="430" y="292" font-size="14" fill="#293d54" font-weight="400" text-anchor="middle">USD per randomized customer</text>
+</g>
+</svg>

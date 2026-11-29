@@ -21,7 +21,7 @@ conversion result for Stage A.
 - Issue #2 was closed on 2026-11-27 New York time. PR #8 was merged as
   `4b4ae7bedd40a38e75259c848a93f4e48bbc69e4`; its reviewed CI run
   [46101423558](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46101423558)
-  passed.
+  passed. Subsequent final-head and post-merge CI are recorded below.
 - The Phase 1.7 acceptance evidence records 64,000 retained records; zero
   missing or invalid `segment` and `conversion` values; SRM PASS; all frozen
   pre-treatment balance diagnostics below the review threshold; and exact
@@ -118,3 +118,95 @@ pending separate approval.
 - The frozen plan and tag identity were unchanged. The canonical Phase 2
   simulation report and JSON had no diff. The raw CSV remained ignored and no
   path under `data/raw/` was tracked.
+
+## 2026-11-29 — Stage B authorization before supporting outcome access
+
+The owner accepted Stage A at `df37fd645ba8ca7a3221bcfbdc9d1a2abbce23f4`
+after GPT statistical and technical review, Claude Code reproduction using
+pandas' C parser and separate mathematical calculations, and the owner's
+Level 1–3 understanding assessment. Local HEAD and Draft PR #10 matched that
+commit. Issues #2 and #3 were closed. Phase 1 final-head and merge CI were
+verified, and Phase 2 acceptance remains at merged PR #9.
+
+The owner authorized the two secondary outcomes, the frozen Lin/HC3 precision
+analysis, and the two frozen moderator analyses in Issue #4. The authority
+remains the annotated `plan-v1.1` tag at
+`258866fd23f3b82c07827f55bd0f37467d941295`. Issue #5 remains pending.
+
+Pre-fit implementation clarifications: median-impute numeric features on
+their original scale before applying log1p to history. Center after encoding
+using pooled rows. Use the alphabetically first observed nonmissing level as
+the reference, encoding Missing separately when observed. Use a single
+PCG64 stream, draw in Control/M/W order within each bootstrap replicate,
+and take linear percentiles. Descriptive subgroup intervals use Newcombe.
+
+### Stage B Phase 1.7 gate rerun
+
+The local CSV matched the recorded SHA-256 before the documented Phase 1.7
+workflow ran. Schema passed at 64,000 records. The pooled audit found zero
+missing or invalid values and zero pooled consistency flags. Its 420
+duplicate-looking pre-treatment profiles remained an accepted REVIEW.
+SRM passed (chi-square 0.20253125, p = 0.9036929575604196), baseline balance
+passed, and SQL reconciled Control 21,306, M 21,307, and W 21,387 exactly.
+The run retained every record and found no HOLD.
+
+### Phase 1 CI evidence verified during Stage B
+
+PR #8's final head was `ea3234e9ca349dac302dc2fb0952f28128a41af7`. The
+[push run](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103845786)
+and [PR run](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46103848913)
+both passed on that head. The
+[post-merge run](https://github.com/rihua-tech/hillstrom-ab-testing/actions/runs/46106179978)
+passed on `4b4ae7bedd40a38e75259c848a93f4e48bbc69e4`. Earlier CI
+references document the reviewed baseline and precede those runs.
+
+### Stage B execution and internal verification
+
+The supporting workflow retained all 64,000 records. It ran the separate
+four-test visit/revenue Holm family, the fully interacted Lin/HC3 model with
+nine pooled-centered features and a comparable unadjusted model, and the
+separate four-test moderator Holm family. Both bootstrap intervals used the
+same Control draw within each of 2,000 replicates (seed `20261113`). The
+pooled history median was USD 158.11, with ties assigned to low history.
+
+An internal reviewer-path calculation used pandas' C parser with numeric
+columns, direct pinned SciPy Welch and statsmodels score/Newcombe calls,
+separate Holm arithmetic, and independent arm-block HC3 formulas. Counts,
+estimates, intervals and decisions reconciled within floating-point roundoff.
+Subgroup counts reconciled on both moderator splits. SVG values matched JSON,
+and the Markdown was rendered from the JSON. A fresh run to temporary paths
+reproduced both current Stage A artifacts, both Stage B artifacts, and all
+five figures byte-for-byte on the pinned local environment.
+
+Every unrounded primary arm and contrast field matched the original JSON in
+`df37fd645ba8ca7a3221bcfbdc9d1a2abbce23f4` exactly. The reconciliation method
+label and report prose were edited for F1–F3. The earlier file hashes above
+refer to the original Stage A artifacts, while the reproducibility check
+here compares the corrected artifacts. The Python and SQLite paths use the
+same parser and validation with separate aggregation. Claude Code's Stage A
+reproduction was independent. The Stage B checks here are internal.
+
+F4 was verified against the final PR #8 and merge CI above. F5 is covered
+by a real all-zero synthetic primary dataset that triggers the existing
+undefined-score-test failure. The pooled-centering follow-up uses unequal
+arm means and a heterogeneous synthetic effect with a known pooled target.
+Explicit Control-only and within-arm alternatives both miss that target.
+Dependency checks, Ruff, and all 126 tests passed locally. Tests use
+synthetic data. The frozen plan, tag and canonical Phase 2 results were
+preserved. No new methodological deviation was recorded.
+
+### Issue #4 acceptance assessment
+
+| Issue item | Assessment | Evidence |
+| --- | --- | --- |
+| A1: Prerequisite gates, tag and ITT population | Met | Dated Stage A/Stage B entries and reconciled 64,000 records |
+| A2: Both primary conversion RDs | Met | Accepted Stage A report and exact numerical preservation |
+| A3: Primary score tests, two-test Holm, arm counts and intervals | Met | Accepted Stage A JSON and report |
+| A4: Tested Stage A checkpoint precedes supporting outcome access | Met | Accepted commit `df37fd6` and Stage B authorization entry |
+| B1: Visit and spend ITT, four-test Holm and bootstrap | Met | Supporting report and JSON |
+| B2: Lin/HC3 and both moderators with four-test interaction Holm | Met | Supporting report and JSON |
+| B3: Synthetic tests, figures, limitations, deviations and separate delivery | Met | Stage B implementation, test suite and five SVGs |
+| Done: Frozen estimands, denominators, methods, families and passing tests | Met | Internal numerical verification above |
+| Done: Individual intervals and valid between-arm interpretation | Met | Both reports and figure labels |
+| Done: Scope boundary, uncertainty and transparency | Met | Reports, implementation clarifications and this log |
+| Consolidated independent review and owner acceptance | Pending | Draft PR #10 |

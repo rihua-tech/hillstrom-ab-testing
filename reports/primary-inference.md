@@ -4,7 +4,7 @@
 
 This analysis estimates the two pre-specified intention-to-treat effects of assignment in the historical Hillstrom randomized experiment on purchase conversion during the two-week outcome window. Control is `No E-Mail`, M is `Mens E-Mail`, and W is `Womens E-Mail`. All randomized customers are analyzed in their assigned arms.
 
-The statistical authority is `plan-v1.1` at `258866fd23f3b82c07827f55bd0f37467d941295`. The dataset SHA-256 is `0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece`. Issues #2 and #3 were accepted before outcome access; the repeated Phase 1.7 gates passed. The accepted duplicate-profile condition remains a documented `REVIEW`, not a `HOLD`, and no records were removed.
+The statistical authority is `plan-v1.1` at `258866fd23f3b82c07827f55bd0f37467d941295`. The dataset SHA-256 is `0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece`. The primary CLI checks that checksum, validates assignment and conversion, and reconciles denominators and purchase counts. The [dated analysis log](analysis-log.md) records Issues #2 and #3 acceptance, the separate Phase 1.7 rerun, and its accepted duplicate-profile REVIEW.
 
 ## Arm-level conversion summary
 
@@ -34,7 +34,7 @@ Statistical support does not by itself establish practical importance or profita
 
 ## Numerical reconciliation
 
-The primary CSV aggregation and a second Independent SQLite GROUP BY over projected segment and conversion agreed exactly on all arm denominators and purchase counts. The reconciled total was 64,000. Effect directions, probability/percentage-point units, score-test outputs, individual confidence intervals, the two-test Holm adjustment, and decision labels were checked before publication. This is an internal numerical cross-check, not an independent external review.
+The primary Python aggregation and SQLite GROUP BY over projected segment and conversion agreed exactly on all arm denominators and purchase counts. The reconciled total was 64,000. Both paths share the standard-library CSV parser and input validation. The [dated analysis log](analysis-log.md) records the separate pre-publication calculation checks and the independent Stage A review using pandas' C parser and separate mathematical calculations.
 
 ## Limitations
 
@@ -46,9 +46,14 @@ No methodological deviations occurred in Stage A. The previously disclosed appro
 
 ## Reproduction
 
+Use the Phase 1.7 recipe separately before inference. For a verification run, write both outputs to a fresh temporary directory.
+
 ```powershell
-.\.venv\Scripts\python.exe -m src.analyze_primary_effects
-.\.venv\Scripts\python.exe -m pytest
+$stageA = Join-Path ([IO.Path]::GetTempPath()) ('hillstrom-' + [guid]::NewGuid())
+$json = Join-Path $stageA 'primary-inference-results.json'
+$report = Join-Path $stageA 'primary-inference.md'
+.\.venv\Scripts\python.exe -m src.analyze_primary_effects `
+    --analysis-date 2026-11-29 --json-path $json --report-path $report
 ```
 
-Stage A is complete. Stage B requires separate approval and was not performed.
+Stage A is complete. Stage B requires separate approval and was not performed in the Stage A workflow. The later approval and supporting analyses are documented in the [Stage B report](supporting-inference.md).
