@@ -1,0 +1,90 @@
+{
+  "analysis": {
+    "alpha": 0.05,
+    "analysis_date": "2026-11-29",
+    "confidence_intervals": "individual 95% Newcombe/Wilson-score intervals",
+    "dataset_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+    "estimand": "intention-to-treat absolute conversion risk difference",
+    "frozen_plan_commit": "258866fd23f3b82c07827f55bd0f37467d941295",
+    "frozen_plan_tag": "plan-v1.1",
+    "multiplicity": "Holm across exactly H1 and H2",
+    "outcome_window": "two weeks",
+    "stage": "Issue #4 Stage A primary conversion inference"
+  },
+  "arms": [
+    {
+      "arm": "Control",
+      "assignment": "No E-Mail",
+      "conversion_rate": 0.005726086548390125,
+      "conversions": 122,
+      "non_conversions": 21184,
+      "randomized": 21306
+    },
+    {
+      "arm": "M",
+      "assignment": "Mens E-Mail",
+      "conversion_rate": 0.01253109306800582,
+      "conversions": 267,
+      "non_conversions": 21040,
+      "randomized": 21307
+    },
+    {
+      "arm": "W",
+      "assignment": "Womens E-Mail",
+      "conversion_rate": 0.008837144059475383,
+      "conversions": 189,
+      "non_conversions": 21198,
+      "randomized": 21387
+    }
+  ],
+  "contrasts": [
+    {
+      "ci_95_individual_high": 0.008640723396917826,
+      "ci_95_individual_low": 0.005014344671481532,
+      "confirmatory_reject": true,
+      "control_arm": "Control",
+      "control_assignment": "No E-Mail",
+      "control_n": 21306,
+      "decision": "statistically_supported_positive_effect",
+      "descriptive_relative_lift": 1.188421876286328,
+      "holm_adjusted_p_value": 3.0484317459461007e-13,
+      "hypothesis": "H1",
+      "raw_p_value": 1.5242158729730503e-13,
+      "risk_difference": 0.006805006519615695,
+      "risk_difference_percentage_points": 0.6805006519615695,
+      "score_statistic": 7.3850277571142815,
+      "treatment_arm": "M",
+      "treatment_assignment": "Mens E-Mail",
+      "treatment_n": 21307
+    },
+    {
+      "ci_95_individual_high": 0.004745471313672931,
+      "ci_95_individual_low": 0.001501657131877008,
+      "confirmatory_reject": true,
+      "control_arm": "Control",
+      "control_assignment": "No E-Mail",
+      "control_n": 21306,
+      "decision": "statistically_supported_positive_effect",
+      "descriptive_relative_lift": 0.5433130436982172,
+      "holm_adjusted_p_value": 0.00015713305889762766,
+      "hypothesis": "H2",
+      "raw_p_value": 0.00015713305889762766,
+      "risk_difference": 0.003111057511085258,
+      "risk_difference_percentage_points": 0.3111057511085258,
+      "score_statistic": 3.779516693688105,
+      "treatment_arm": "W",
+      "treatment_assignment": "Womens E-Mail",
+      "treatment_n": 21387
+    }
+  ],
+  "reconciliation": {
+    "exact_match": true,
+    "method": "Independent SQLite GROUP BY over projected segment and conversion",
+    "total_randomized": 64000
+  },
+  "scope": {
+    "secondary_outcomes_accessed": false,
+    "stage_b_performed": false,
+    "subgroup_or_adjusted_analysis_performed": false
+  }
+}

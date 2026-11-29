@@ -3,8 +3,8 @@
 **Dataset:** Hillstrom / MineThatData Email Marketing Experiment (~64,000 randomized customers; three arms)  
 **Focus:** Randomized experimentation, statistical inference, causal ITT estimates, and business decision-making  
 **Stack (implementation phases):** Python, SQL, pandas, SciPy, statsmodels  
-**Project status:** Phases 0–1 complete. Phase 2 synthetic validation implemented
-and ready for independent review; Issue #4 outcome inference has not begun.
+**Project status:** Phases 0–2 are complete. Issue #4 Stage A primary conversion
+inference is implemented and awaits independent review; Stage B has not begun.
 
 ## Business question
 
@@ -34,10 +34,10 @@ Read **[`01-experiment-analysis-plan.md`](01-experiment-analysis-plan.md)** for 
 | --- | --- | --- |
 | `01-experiment-analysis-plan.md` | Pre-specified plan + versioned pre-arm-level-outcome amendment | v1.0 and v1.1 committed; v1.1 tagged |
 | `data/README.md` | Provenance policy; no dataset included | Present |
-| `src/` | Reusable validation and inference modules | Phases 1–2 implemented |
-| `tests/` | Unit and deterministic simulation tests | Phases 1–2 implemented |
+| `src/` | Reusable validation and inference modules | Phases 1–2 + Stage A implemented |
+| `tests/` | Unit and deterministic simulation tests | Phases 1–2 + Stage A implemented |
 | `sql/` | Independent data-quality reconciliation | Phase 1 implemented |
-| `reports/` | Audit and synthetic-validation reports | Phases 1–2 implemented |
+| `reports/` | Audit, validation, and primary inference reports | Stage A implemented |
 | `figures/` | Future final result figures | Empty |
 | `.gitignore`, `.editorconfig` | Minimal project hygiene | Present |
 
@@ -47,8 +47,8 @@ The reusable inference code and all six frozen synthetic scenarios are implement
 See the [simulation validation report](reports/simulation-validation.md) and
 [machine-readable results](reports/simulation-results.json). These artifacts contain
 synthetic results only and do not expose or calibrate to Hillstrom treatment-arm
-outcomes. Independent statistical and technical acceptance is still required before
-Issue #4.
+outcomes. The implementation was accepted through merged PR #9 and closed Issue
+#3 before Issue #4 Stage A outcome access.
 
 Reproduce the full 2,000-replication workflow separately from CI:
 
@@ -60,13 +60,16 @@ Reproduce the full 2,000-replication workflow separately from CI:
 
 **Phase 0:** Complete. The original baseline and the separately documented **v1.1 methodological supplement** were recorded in Git, with v1.1 tagged `plan-v1.1`. Project records state that no dataset was downloaded or analyzed in Phase 0; confirmation of no prior arm-level outcome inspection remains a user-attestation item. Limited exposure to an unverified pooled-rate remark is disclosed.
 
-**Phases 1–2:** Data validation/SRM is complete. Synthetic simulation validation is
-implemented and awaiting independent review.
+**Phases 1–2:** Data validation/SRM and synthetic simulation validation are
+complete and accepted.
 
-**Phases 3–5 (not started):** Primary and secondary A/B/n inference (including
-adjustment/subgroups) → business memo → reproducible portfolio release. Each phase
-requires review before moving forward. The project stops at portfolio release; a
-dashboard, API, and web app are deliberately out of scope.
+**Phase 3:** Stage A primary conversion inference is complete and awaiting
+independent review. Stage B secondary outcomes, adjustment, and subgroup work
+requires separate approval and has not begun.
+
+**Phases 4–5 (not started):** Business memo → reproducible portfolio release.
+Each phase requires review before moving forward. The project stops at portfolio
+release; a dashboard, API, and web app are deliberately out of scope.
 
 ## Dataset attribution
 
@@ -74,8 +77,19 @@ Original experiment: Kevin Hillstrom, *MineThatData E-Mail Analytics And Data Mi
 
 Data-dictionary reference: https://www.uplift-modeling.com/en/v0.3.1/api/datasets/fetch_hillstrom.html
 
-No raw data have been downloaded or analyzed for this project in Phase 0. The eventual download source, timestamp, usage terms and SHA-256 checksum will be documented in Phase 1. Raw data are intentionally excluded from the repository.
+No raw data were downloaded or analyzed in Phase 0. Phase 1 later documented
+the local artifact's source, timestamp, usage-terms status, and SHA-256. Raw data
+remain intentionally excluded from the repository.
 
-## Reproducing analysis
+## Reproducing Stage A
 
-Not yet available. Environment setup, dependency versions, execution commands, and testing instructions will be added in the implementation phases **after the completed Phase 0 plan freeze**. No provisional results or notebooks are published at Phase 0.
+With the checksum-verified raw CSV at the documented ignored path, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.analyze_primary_effects
+.\.venv\Scripts\python.exe -m pytest
+```
+
+See the [primary inference report](reports/primary-inference.md),
+[machine-readable results](reports/primary-inference-results.json), and
+[analysis log](reports/analysis-log.md). Stage B was not performed.
