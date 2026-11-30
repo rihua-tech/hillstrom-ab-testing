@@ -2,10 +2,12 @@ import json
 import os
 import subprocess
 import sys
+from ctypes import create_string_buffer
 from pathlib import Path
 from shutil import copyfile
 
 import pypdfium2 as pdfium
+from pypdfium2 import raw as pdfium_raw
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
@@ -104,19 +106,35 @@ def test_readme_headlines_match_accepted_results():
     assert headlines.strip().splitlines() == expected
 
 
-def brief_text(path):
+def brief_text_and_repository_link(path):
     with pdfium.PdfDocument(path) as document:
         assert len(document) == 1
         page = document[0]
         assert page.get_size() == (612, 792)
-        return page.get_textpage().get_text_range()
+        link = pdfium_raw.FPDFLink_GetLinkAtPoint(page.raw, 40, 33)
+        assert link, f"No clickable link over the repository footer in {path.name}"
+        action = pdfium_raw.FPDFLink_GetAction(link)
+        assert (
+            action and pdfium_raw.FPDFAction_GetType(action) == pdfium_raw.PDFACTION_URI
+        )
+        size = pdfium_raw.FPDFAction_GetURIPath(document.raw, action, None, 0)
+        uri = create_string_buffer(size)
+        pdfium_raw.FPDFAction_GetURIPath(document.raw, action, uri, size)
+        return page.get_textpage().get_text_range(), uri.value.decode("utf-8")
 
 
 def test_business_brief_builds_with_one_letter_page_and_accepted_values(tmp_path):
     output = tmp_path / "brief.pdf"
     run_module(tmp_path, "src.generate_business_brief", "--output", str(output))
-    content = brief_text(output)
-    assert content == brief_text(REPORTS / "business-decision-brief.pdf")
+    content, repository_link = brief_text_and_repository_link(output)
+    assert (content, repository_link) == brief_text_and_repository_link(
+        REPORTS / "business-decision-brief.pdf"
+    )
+    assert repository_link == "https://github.com/rihua-tech/hillstrom-ab-testing"
+    assert repository_link in content
+    assert (
+        "Contribution is modeled. Actual profit and ROI were not measured." in content
+    )
 
     business = read_json("business-impact-results.json")
     accepted = business["accepted"]

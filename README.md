@@ -44,6 +44,8 @@ Use Python 3.12 and install `requirements.txt` and `requirements-release.txt`. R
 
 ## Limitations and attribution
 
-This is a prespecified analysis of a historical public experiment. The plan records the prior unverified pooled-rate disclosure and the scope of the freeze. The historical audience and creative may differ from a current campaign. Each email was evaluated separately against Control. The contribution grid uses assumed margins and costs and excludes fixed costs. The experiment measured customer spending.
+This is a prespecified analysis of a historical public experiment. The plan was written after the original trial and records what was known before the freeze. Without unique customer IDs, customer uniqueness cannot be verified independently.
+
+The historical audience and creative may differ from a current campaign. Each email was evaluated separately against Control. Revenue measures customer spending. The contribution grid uses assumed margins and costs and excludes fixed costs. Actual margins, campaign costs, profit, and ROI were not measured.
 
 Dataset: Kevin Hillstrom, [MineThatData E-Mail Analytics and Data Mining Challenge](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html) (2008). See the [data provenance and usage policy](data/README.md). The [MIT license](LICENSE) covers the project code. The dataset remains subject to its documented usage and redistribution status.

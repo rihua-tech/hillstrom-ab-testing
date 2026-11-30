@@ -21,6 +21,7 @@ DIVIDER = HexColor("#D9E3EA")
 EXPERIMENT = (
     "https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html"
 )
+REPOSITORY = "https://github.com/rihua-tech/hillstrom-ab-testing"
 
 
 def text(page, x, y, value, size=10, *, bold=False, fill=INK, center=False):
@@ -227,12 +228,22 @@ def build_brief(output, doc):
         "against Control separately.",
         9,
     )
+    text(
+        page,
+        36,
+        61,
+        "Contribution is modeled. Actual profit and ROI were not measured.",
+        9,
+    )
     citation = (
         "Data: Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining "
         "Challenge (2008)."
     )
     text(page, 36, 46, citation, 9, fill=ACCENT)
     page.linkURL(EXPERIMENT, (36, 43, 418, 56), relative=0)
+    text(page, 36, 32, REPOSITORY, 9, fill=ACCENT)
+    link_right = 36 + page.stringWidth(REPOSITORY, "Helvetica", 9)
+    page.linkURL(REPOSITORY, (36, 29, link_right, 41), relative=0)
     page.showPage()
     page.save()
 
