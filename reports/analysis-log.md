@@ -269,3 +269,29 @@ acceptance of Issue #5 are pending.
 | Done when: CI ranges correctly qualified | Met | Individual Welch-based, fixed-assumption scenarios throughout |
 | Done when: Revenue kept distinct from profit, uncertainty reflected | Met | Hypothetical assumptions and conditional prospective-test recommendation |
 | Independent business and technical review and owner acceptance | Pending | Issue #5 final acceptance gate |
+
+## Issue #6 final QA and portfolio release preparation
+
+Preflight confirmed Issue #5 merged at `95d7a9f`, green main CI, closed
+Issues #1–#5, and the annotated `plan-v1.1` target. The portfolio branch was
+created from the accepted main baseline.
+
+- **Reproduce.** A fresh pinned environment in an isolated checkout ran the
+  checksum-verified Phase 1.7 gates, the six-scenario full simulation, both
+  inference stages and figures, and the business workflow with and without
+  `data/`. The [reproduction evidence](../REPRODUCE.md#issue-6-reproduction-evidence)
+  records exact matches and the single-thread Lin/HC3 roundoff. Default
+  threading reproduced the affected Stage B JSON and SVG exactly.
+- **Regression.** P3-2 regenerates all five Issue #5 artifacts from the two
+  committed inference JSONs and compares LF-normalized bytes. The
+  release suite has 158 tests, including the 155 accepted baseline tests.
+- **README and PDF.** Headline values are checked against the accepted JSONs.
+  The brief uses native ReportLab text and heatmap cells. PDFium confirmed
+  one US Letter page and selectable values. The rendered page was visually
+  checked for clipping and overlap.
+- **Hygiene.** Checked links, tracked files, and ignore rules. The owner
+  authorized the MIT code license. The dataset usage and redistribution
+  status is recorded in the [data policy](../data/README.md).
+- **Release.** The [draft release notes](release-notes.md) identify the PDF
+  as the planned asset. Independent review, owner acceptance, merge, and
+  green main CI are prerequisites to tagging and publication.
