@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="383" viewBox="0 0 860 383" role="img" aria-labelledby="title desc">
+<title id="title">Break-even incremental email cost</title>
+<desc id="desc">Hypothetical · Welch-based. Individual 95% intervals. Email minus no-email Control. Units: USD per targeted customer.</desc>
+<rect width="860" height="383" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="24" fill="#142943" font-weight="700" text-anchor="start">Break-even incremental email cost</text>
+<text x="24" y="59" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Hypothetical · Welch-based · Individual 95% intervals · Email minus Control</text>
+<text x="623" y="84" font-size="13" fill="#293d54" font-weight="600" text-anchor="start">Estimate [95% interval]</text>
+<path d="M 260 317 H 601" stroke="#9aaaba"/>
+<path d="M 280.939 95 V 317" stroke="#647991" stroke-dasharray="4 4"/>
+<path d="M 280.939 317 v 5" stroke="#647991"/>
+<text x="280.939" y="337" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.00</text>
+<path d="M 345.250 317 v 5" stroke="#647991"/>
+<text x="345.250" y="337" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.14</text>
+<path d="M 430.500 317 v 5" stroke="#647991"/>
+<text x="430.500" y="337" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.32</text>
+<path d="M 515.750 317 v 5" stroke="#647991"/>
+<text x="515.750" y="337" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.50</text>
+<path d="M 601.000 317 v 5" stroke="#647991"/>
+<text x="601.000" y="337" font-size="12" fill="#293d54" font-weight="400" text-anchor="middle">0.68</text>
+<text x="24" y="119" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email · 20% margin</text>
+<g data-estimate="0.15396543117890735" data-low="0.09702794651368152" data-high="0.21090291584413315">
+<path d="M 326.810 114 H 380.646 M 326.810 109 v 10 M 380.646 109 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="353.728" cy="114" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="119" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.1540 [+0.0970, +0.2109]</text>
+<text x="24" y="156" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email · 40% margin</text>
+<g data-estimate="0.3079308623578147" data-low="0.19405589302736304" data-high="0.4218058316882663">
+<path d="M 372.682 151 H 480.354 M 372.682 146 v 10 M 480.354 146 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="426.518" cy="151" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="156" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.3079 [+0.1941, +0.4218]</text>
+<text x="24" y="193" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Mens email · 60% margin</text>
+<g data-estimate="0.46189629353672207" data-low="0.29108383954104455" data-high="0.6327087475323995">
+<path d="M 418.553 188 H 580.061 M 418.553 183 v 10 M 580.061 183 v 10" stroke="#156a83" stroke-width="2.4"/>
+<circle cx="499.307" cy="188" r="4.6" fill="#156a83"/>
+</g>
+<text x="623" y="193" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.4619 [+0.2911, +0.6327]</text>
+<text x="24" y="230" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email · 20% margin</text>
+<g data-estimate="0.08488244318731934" data-low="0.03379135797675574" data-high="0.13597352839788293">
+<path d="M 296.914 225 H 345.222 M 296.914 220 v 10 M 345.222 220 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="321.068" cy="225" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="230" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.0849 [+0.0338, +0.1360]</text>
+<text x="24" y="267" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email · 40% margin</text>
+<g data-estimate="0.16976488637463868" data-low="0.06758271595351148" data-high="0.27194705679576586">
+<path d="M 312.889 262 H 409.506 M 312.889 257 v 10 M 409.506 257 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="361.198" cy="262" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="267" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.1698 [+0.0676, +0.2719]</text>
+<text x="24" y="304" font-size="14" fill="#293d54" font-weight="400" text-anchor="start">Womens email · 60% margin</text>
+<g data-estimate="0.254647329561958" data-low="0.10137407393026722" data-high="0.4079205851936488">
+<path d="M 328.865 299 H 473.789 M 328.865 294 v 10 M 473.789 294 v 10" stroke="#954c24" stroke-width="2.4"/>
+<circle cx="401.327" cy="299" r="4.6" fill="#954c24"/>
+</g>
+<text x="623" y="304" font-size="13" fill="#293d54" font-weight="400" text-anchor="start">+0.2546 [+0.1014, +0.4079]</text>
+<text x="430" y="366" font-size="14" fill="#293d54" font-weight="400" text-anchor="middle">USD per targeted customer</text>
+</g>
+</svg>

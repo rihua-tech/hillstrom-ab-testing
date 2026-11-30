@@ -3,8 +3,8 @@
 **Dataset:** Hillstrom / MineThatData Email Marketing Experiment (~64,000 randomized customers; three arms)  
 **Focus:** Randomized experimentation, statistical inference, causal ITT estimates, and business decision-making  
 **Stack (implementation phases):** Python, SQL, pandas, SciPy, statsmodels  
-**Project status:** Phases 0–2 and Issue #4 inference are implemented. Stage A
-is accepted and the full inference package awaits consolidated review.
+**Project status:** Issue #4 inference is accepted. The Issue #5 business
+analysis is implemented and awaits independent business and technical review.
 
 ## Business question
 
@@ -34,11 +34,11 @@ Read **[`01-experiment-analysis-plan.md`](01-experiment-analysis-plan.md)** for 
 | --- | --- | --- |
 | `01-experiment-analysis-plan.md` | Pre-specified plan + versioned pre-arm-level-outcome amendment | v1.0 and v1.1 committed; v1.1 tagged |
 | `data/README.md` | Provenance policy; no dataset included | Present |
-| `src/` | Reusable validation and inference modules | Issue #4 implemented |
+| `src/` | Validation, inference, and business analysis | Issue #5 implemented |
 | `tests/` | Unit and deterministic simulation tests | Synthetic fixtures only |
 | `sql/` | Independent data-quality reconciliation | Phase 1 implemented |
-| `reports/` | Audit, validation, and inference reports | Stages A and B |
-| `figures/` | Reproducible effect-size SVGs | Five figures |
+| `reports/` | Audit, inference, and business decision reports | Through Issue #5 |
+| `figures/` | Reproducible effect-size and business SVGs | Seven figures |
 | `.gitignore`, `.editorconfig` | Minimal project hygiene | Present |
 
 ## Phase 2 synthetic validation
@@ -63,13 +63,12 @@ Reproduce the full 2,000-replication workflow separately from CI:
 **Phases 1–2:** Data validation/SRM and synthetic simulation validation are
 complete and accepted.
 
-**Phase 3:** Stage A was accepted at `df37fd6`. Stage B completes the secondary
-outcomes, Lin/HC3 adjustment, and prespecified moderator analyses. Draft PR #10
-awaits consolidated independent review.
+**Phase 3:** Both inference stages were accepted. PR #10 merged the conversion,
+secondary outcome, adjustment, and moderator analyses at `9063e1a`.
 
-**Phases 4–5 (not started):** Business memo → reproducible portfolio release.
-Each phase requires review before moving forward. The project stops at portfolio
-release; a dashboard, API, and web app are deliberately out of scope.
+**Phase 4:** The Issue #5 decision memo and sensitivity analysis await review.
+
+**Phase 5:** Portfolio release is pending Issue #6.
 
 ## Dataset attribution
 
@@ -100,3 +99,13 @@ $report = Join-Path $stageA 'primary-inference.md'
 The [Stage A JSON](reports/primary-inference-results.json),
 [Stage B JSON](reports/supporting-inference-results.json), and
 [effect figures](figures/) accompany the reports.
+
+## Business decision analysis
+
+The aggregate-only Issue #5 workflow uses the accepted Issue #4 JSON artifacts.
+The report documents how to reproduce the economic scenarios and figures in a
+temporary directory. See the [decision memo](reports/business-decision-memo.md),
+[technical report](reports/business-impact-analysis.md),
+[results JSON](reports/business-impact-results.json),
+[contribution sensitivity chart](figures/contribution-sensitivity.svg), and
+[break-even email cost chart](figures/break-even-email-cost.svg).
