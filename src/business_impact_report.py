@@ -273,6 +273,7 @@ def render_memo(doc):
     rm, rw = accepted["revenue"]
     population = accepted["historical_total_randomized"]
     m_gain, w_gain = m["incremental_per_1000"], w["incremental_per_1000"]
+    m_ci, w_ci = m["newcombe_95_ci_per_1000"], w["newcombe_95_ci_per_1000"]
     m_revenue = usd(rm["incremental_usd_per_customer"], 4)
     w_revenue = usd(rw["incremental_usd_per_customer"], 4)
     grid = {
@@ -339,7 +340,9 @@ def render_memo(doc):
             "Both email assignments increased two-week purchase conversion versus no "
             "email under the prespecified confirmatory test. In a comparable "
             f"population, the estimated gain per 1,000 eligible customers is "
-            f"{m_gain:.2f} purchases for Mens and {w_gain:.2f} for Womens. "
+            f"{m_gain:.2f} purchases for Mens (individual 95% Newcombe CI: "
+            f"{m_ci[0]:.2f}\u2013{m_ci[1]:.2f}) and {w_gain:.2f} for Womens "
+            f"(individual 95% Newcombe CI: {w_ci[0]:.2f}\u2013{w_ci[1]:.2f}). "
             "These are expected effects under comparable conditions.",
             "",
             f"The exploratory revenue gain was {m_revenue} "

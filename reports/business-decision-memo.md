@@ -8,7 +8,7 @@ Do promotional emails actually make more customers buy, and when is sending them
 
 ## Evidence
 
-In the historical Hillstrom experiment, 64,000 customers were randomized to a Mens email, a Womens email, or no email. Both email assignments increased two-week purchase conversion versus no email under the prespecified confirmatory test. In a comparable population, the estimated gain per 1,000 eligible customers is 6.81 purchases for Mens and 3.11 for Womens. These are expected effects under comparable conditions.
+In the historical Hillstrom experiment, 64,000 customers were randomized to a Mens email, a Womens email, or no email. Both email assignments increased two-week purchase conversion versus no email under the prespecified confirmatory test. In a comparable population, the estimated gain per 1,000 eligible customers is 6.81 purchases for Mens (individual 95% Newcombe CI: 5.01–8.64) and 3.11 for Womens (individual 95% Newcombe CI: 1.50–4.75). These are expected effects under comparable conditions.
 
 The exploratory revenue gain was $0.7698 per assigned customer for Mens (individual 95% Welch CI [$0.4851, $1.0545]) and $0.4244 for Womens ([$0.1690, $0.6799]). These estimates include customers who spent zero. Both comparisons passed the secondary Holm adjustment, and bootstrap sensitivity gave similar ranges.
 

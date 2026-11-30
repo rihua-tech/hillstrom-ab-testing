@@ -326,3 +326,33 @@ def test_markdown_memo_and_figures_agree_with_json(sources):
             row["welch_bound_costs_usd_per_customer"]
         )
         assert usd(row["cost_per_customer_usd"], 4) in report
+
+
+def test_memo_includes_scaled_individual_newcombe_intervals(sources):
+    primary, supporting = sources
+    for document in (primary, supporting["primary"]):
+        document["contrasts"][1]["ci_95_individual_low"] = -0.004321
+        document["contrasts"][1]["ci_95_individual_high"] = 0.012345
+
+    result = analyze(*sources)
+    memo = render_memo({"provenance": {}, **result})
+    mens, womens = result["conversion_impact"]
+    source_cis = [
+        [
+            1000 * contrast["ci_95_individual_low"],
+            1000 * contrast["ci_95_individual_high"],
+        ]
+        for contrast in primary["contrasts"]
+    ]
+    mens_ci, womens_ci = source_cis
+
+    assert (
+        f"{mens['incremental_per_1000']:.2f} purchases for Mens "
+        f"(individual 95% Newcombe CI: {mens_ci[0]:.2f}\u2013{mens_ci[1]:.2f})"
+        in memo
+    )
+    assert (
+        f"{womens['incremental_per_1000']:.2f} for Womens "
+        f"(individual 95% Newcombe CI: {womens_ci[0]:.2f}\u2013{womens_ci[1]:.2f})"
+        in memo
+    )
