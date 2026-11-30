@@ -1,0 +1,558 @@
+{
+  "provenance": {
+    "issue_4_merge_commit": "9063e1ab30a57069cd4599b3c320b267b150741d",
+    "stage_a_commit": "df37fd645ba8ca7a3221bcfbdc9d1a2abbce23f4",
+    "stage_b_commit": "b8a28890c28c310a45adeddf8590554fe0281be0",
+    "frozen_plan": {
+      "tag": "plan-v1.1",
+      "commit": "258866fd23f3b82c07827f55bd0f37467d941295"
+    },
+    "dataset_sha256_from_issue_4": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+    "source_artifacts": [
+      {
+        "path": "reports/primary-inference-results.json",
+        "sha256_lf": "cf7543287a88c580cfed22dc4e576f0c9ae9b769dbf4512315925e9459140a08"
+      },
+      {
+        "path": "reports/supporting-inference-results.json",
+        "sha256_lf": "d5dba83947115bbd45f8595eee0c9a66624ec127416b4bcfd8406c20d31e3352"
+      }
+    ],
+    "source_hash_basis": "SHA-256 of LF-normalized bytes"
+  },
+  "accepted": {
+    "historical_arms": {
+      "Control": {
+        "randomized": 21306,
+        "mean_spend_usd": 0.6527893551112361,
+        "observed_spend_usd": 13908.329999999998,
+        "zero_spenders": 21184
+      },
+      "M": {
+        "randomized": 21307,
+        "mean_spend_usd": 1.422616511005773,
+        "observed_spend_usd": 30311.690000000002,
+        "zero_spenders": 21040
+      },
+      "W": {
+        "randomized": 21387,
+        "mean_spend_usd": 1.0772015710478329,
+        "observed_spend_usd": 23038.11,
+        "zero_spenders": 21198
+      }
+    },
+    "historical_total_randomized": 64000,
+    "conversion": [
+      {
+        "arm": "M",
+        "reference_arm": "Control",
+        "risk_difference": 0.006805006519615695,
+        "risk_difference_pp": 0.6805006519615695,
+        "newcombe_95_ci": [
+          0.005014344671481532,
+          0.008640723396917826
+        ],
+        "raw_p": 1.5242158729730503e-13,
+        "holm_p": 3.0484317459461007e-13,
+        "reject": true,
+        "decision": "statistically_supported_positive_effect"
+      },
+      {
+        "arm": "W",
+        "reference_arm": "Control",
+        "risk_difference": 0.003111057511085258,
+        "risk_difference_pp": 0.3111057511085258,
+        "newcombe_95_ci": [
+          0.001501657131877008,
+          0.004745471313672931
+        ],
+        "raw_p": 0.00015713305889762766,
+        "holm_p": 0.00015713305889762766,
+        "reject": true,
+        "decision": "statistically_supported_positive_effect"
+      }
+    ],
+    "revenue": [
+      {
+        "arm": "M",
+        "reference_arm": "Control",
+        "incremental_usd_per_customer": 0.7698271558945368,
+        "welch_95_ci": [
+          0.4851397325684076,
+          1.0545145792206658
+        ],
+        "bootstrap_95_ci": [
+          0.4750265330267153,
+          1.046971475731376
+        ],
+        "raw_p": 1.1638149682254758e-07,
+        "holm_p": 2.3276299364509516e-07,
+        "reject": true,
+        "decision": "positive"
+      },
+      {
+        "arm": "W",
+        "reference_arm": "Control",
+        "incremental_usd_per_customer": 0.4244122159365967,
+        "welch_95_ci": [
+          0.1689567898837787,
+          0.6798676419894147
+        ],
+        "bootstrap_95_ci": [
+          0.1710017761498989,
+          0.687706044835636
+        ],
+        "raw_p": 0.0011293971023632497,
+        "holm_p": 0.0011293971023632497,
+        "reject": true,
+        "decision": "positive"
+      }
+    ]
+  },
+  "conversion_impact": [
+    {
+      "arm": "M",
+      "incremental_per_1000": 6.805006519615695,
+      "newcombe_95_ci_per_1000": [
+        5.014344671481532,
+        8.640723396917826
+      ]
+    },
+    {
+      "arm": "W",
+      "incremental_per_1000": 3.111057511085258,
+      "newcombe_95_ci_per_1000": [
+        1.501657131877008,
+        4.745471313672931
+      ]
+    }
+  ],
+  "revenue_impact": [
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "incremental_usd": 7698.271558945368,
+      "welch_95_ci_usd": [
+        4851.397325684076,
+        10545.145792206658
+      ],
+      "bootstrap_95_ci_usd": [
+        4750.265330267153,
+        10469.71475731376
+      ]
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "incremental_usd": 4244.122159365967,
+      "welch_95_ci_usd": [
+        1689.567898837787,
+        6798.676419894147
+      ],
+      "bootstrap_95_ci_usd": [
+        1710.017761498989,
+        6877.06044835636
+      ]
+    }
+  ],
+  "economic_assumptions": {
+    "hypothetical": true,
+    "target_customers_per_strategy": 10000,
+    "margins": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "email_costs_usd": [
+      0.01,
+      0.05,
+      0.2
+    ]
+  },
+  "contribution_scenarios": [
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 1539.6543117890735,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.14396543117890737,
+      "net_contribution_usd": 1439.6543117890735,
+      "welch_bound_scenarios_usd": [
+        870.2794651368152,
+        2009.0291584413317
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 1539.6543117890735,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.10396543117890736,
+      "net_contribution_usd": 1039.6543117890735,
+      "welch_bound_scenarios_usd": [
+        470.2794651368152,
+        1609.0291584413317
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 1539.6543117890735,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": -0.04603456882109264,
+      "net_contribution_usd": -460.3456882109264,
+      "welch_bound_scenarios_usd": [
+        -1029.7205348631849,
+        109.0291584413316
+      ],
+      "category": "uncertain_including_break_even",
+      "point_sign": "negative"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 3079.308623578147,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.29793086235781474,
+      "net_contribution_usd": 2979.308623578147,
+      "welch_bound_scenarios_usd": [
+        1840.5589302736305,
+        4118.058316882663
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 3079.308623578147,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.2579308623578147,
+      "net_contribution_usd": 2579.308623578147,
+      "welch_bound_scenarios_usd": [
+        1440.5589302736305,
+        3718.0583168826633
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 3079.308623578147,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": 0.10793086235781472,
+      "net_contribution_usd": 1079.3086235781473,
+      "welch_bound_scenarios_usd": [
+        -59.4410697263696,
+        2218.0583168826633
+      ],
+      "category": "uncertain_including_break_even",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 4618.962935367221,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.45189629353672206,
+      "net_contribution_usd": 4518.962935367221,
+      "welch_bound_scenarios_usd": [
+        2810.8383954104456,
+        6227.087475323995
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 4618.962935367221,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.4118962935367221,
+      "net_contribution_usd": 4118.962935367221,
+      "welch_bound_scenarios_usd": [
+        2410.8383954104456,
+        5827.087475323995
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "M",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 7698.271558945368,
+      "before_email_cost_usd": 4618.962935367221,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": 0.26189629353672206,
+      "net_contribution_usd": 2618.962935367221,
+      "welch_bound_scenarios_usd": [
+        910.8383954104456,
+        4327.087475323995
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 848.8244318731934,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.07488244318731933,
+      "net_contribution_usd": 748.8244318731934,
+      "welch_bound_scenarios_usd": [
+        237.9135797675574,
+        1259.7352839788293
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 848.8244318731934,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.03488244318731934,
+      "net_contribution_usd": 348.8244318731934,
+      "welch_bound_scenarios_usd": [
+        -162.0864202324426,
+        859.7352839788294
+      ],
+      "category": "uncertain_including_break_even",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 848.8244318731934,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": -0.11511755681268065,
+      "net_contribution_usd": -1151.1755681268066,
+      "welch_bound_scenarios_usd": [
+        -1662.0864202324426,
+        -640.2647160211706
+      ],
+      "category": "negative_across_ci_bounds",
+      "point_sign": "negative"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 1697.6488637463867,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.15976488637463868,
+      "net_contribution_usd": 1597.6488637463867,
+      "welch_bound_scenarios_usd": [
+        575.8271595351148,
+        2619.4705679576587
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 1697.6488637463867,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.11976488637463868,
+      "net_contribution_usd": 1197.6488637463867,
+      "welch_bound_scenarios_usd": [
+        175.8271595351148,
+        2219.4705679576587
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 1697.6488637463867,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": -0.03023511362536132,
+      "net_contribution_usd": -302.3511362536132,
+      "welch_bound_scenarios_usd": [
+        -1324.1728404648852,
+        719.4705679576588
+      ],
+      "category": "uncertain_including_break_even",
+      "point_sign": "negative"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.01,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 2546.4732956195803,
+      "email_cost_usd": 100.0,
+      "contribution_per_customer_usd": 0.24464732956195803,
+      "net_contribution_usd": 2446.4732956195803,
+      "welch_bound_scenarios_usd": [
+        913.7407393026722,
+        3979.205851936488
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.05,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 2546.4732956195803,
+      "email_cost_usd": 500.0,
+      "contribution_per_customer_usd": 0.20464732956195802,
+      "net_contribution_usd": 2046.4732956195803,
+      "welch_bound_scenarios_usd": [
+        513.7407393026722,
+        3579.205851936488
+      ],
+      "category": "positive_across_ci_bounds",
+      "point_sign": "positive"
+    },
+    {
+      "arm": "W",
+      "target_customers": 10000,
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.2,
+      "incremental_revenue_usd": 4244.122159365967,
+      "before_email_cost_usd": 2546.4732956195803,
+      "email_cost_usd": 2000.0,
+      "contribution_per_customer_usd": 0.05464732956195802,
+      "net_contribution_usd": 546.4732956195802,
+      "welch_bound_scenarios_usd": [
+        -986.2592606973278,
+        2079.205851936488
+      ],
+      "category": "uncertain_including_break_even",
+      "point_sign": "positive"
+    }
+  ],
+  "break_even": [
+    {
+      "arm": "M",
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.15396543117890735,
+      "welch_bound_costs_usd_per_customer": [
+        0.09702794651368152,
+        0.21090291584413315
+      ]
+    },
+    {
+      "arm": "M",
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.3079308623578147,
+      "welch_bound_costs_usd_per_customer": [
+        0.19405589302736304,
+        0.4218058316882663
+      ]
+    },
+    {
+      "arm": "M",
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.46189629353672207,
+      "welch_bound_costs_usd_per_customer": [
+        0.29108383954104455,
+        0.6327087475323995
+      ]
+    },
+    {
+      "arm": "W",
+      "margin": 0.2,
+      "cost_per_customer_usd": 0.08488244318731934,
+      "welch_bound_costs_usd_per_customer": [
+        0.03379135797675574,
+        0.13597352839788293
+      ]
+    },
+    {
+      "arm": "W",
+      "margin": 0.4,
+      "cost_per_customer_usd": 0.16976488637463868,
+      "welch_bound_costs_usd_per_customer": [
+        0.06758271595351148,
+        0.27194705679576586
+      ]
+    },
+    {
+      "arm": "W",
+      "margin": 0.6,
+      "cost_per_customer_usd": 0.254647329561958,
+      "welch_bound_costs_usd_per_customer": [
+        0.10137407393026722,
+        0.4079205851936488
+      ]
+    }
+  ],
+  "category_counts": {
+    "M": {
+      "positive_across_ci_bounds": 7,
+      "uncertain_including_break_even": 2,
+      "negative_across_ci_bounds": 0
+    },
+    "W": {
+      "positive_across_ci_bounds": 5,
+      "uncertain_including_break_even": 3,
+      "negative_across_ci_bounds": 1
+    }
+  },
+  "reporting_conventions": {
+    "classification": {
+      "positive_across_ci_bounds": "lower > 0",
+      "negative_across_ci_bounds": "upper < 0",
+      "uncertain_including_break_even": "lower <= 0 <= upper"
+    },
+    "interval_basis": "individual accepted Welch endpoints under fixed assumptions",
+    "scenario_classifications": "descriptive Issue #5 conventions",
+    "arithmetic": "decimal from full-precision source values, rounded only for display"
+  }
+}
