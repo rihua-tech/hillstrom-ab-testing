@@ -1,5 +1,10 @@
 # Marketing Campaign A/B/n Testing & Causal Impact Analysis
 
+[![CI](https://github.com/rihua-tech/hillstrom-ab-testing/actions/workflows/ci.yml/badge.svg)](https://github.com/rihua-tech/hillstrom-ab-testing/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/rihua-tech/hillstrom-ab-testing)](https://github.com/rihua-tech/hillstrom-ab-testing/releases/latest)
+
+**Stack:** Python · SQL (SQLite) · pandas · NumPy · SciPy · statsmodels · pytest · GitHub Actions
+
 📄 **[Read the one-page Business Decision Brief (PDF)](reports/business-decision-brief.pdf)**
 
 **Do promotional emails actually make more customers buy, and when is sending them worth the cost?**
