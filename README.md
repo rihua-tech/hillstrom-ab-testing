@@ -1,5 +1,7 @@
 # Marketing Campaign A/B/n Testing & Causal Impact Analysis
 
+📄 **[Read the one-page Business Decision Brief (PDF)](reports/business-decision-brief.pdf)**
+
 **Do promotional emails actually make more customers buy, and when is sending them worth the cost?**
 
 The [frozen analysis plan](01-experiment-analysis-plan.md#3-estimands-primary-metric-and-hypotheses) defines the effects of email assignment. The historical Hillstrom experiment randomized 64,000 customers across Mens email, Womens email, and no-email Control.
