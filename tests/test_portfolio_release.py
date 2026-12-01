@@ -111,7 +111,7 @@ def brief_text_and_repository_link(path):
         assert len(document) == 1
         page = document[0]
         assert page.get_size() == (612, 792)
-        link = pdfium_raw.FPDFLink_GetLinkAtPoint(page.raw, 40, 33)
+        link = pdfium_raw.FPDFLink_GetLinkAtPoint(page.raw, 500, 30)
         assert link, f"No clickable link over the repository footer in {path.name}"
         action = pdfium_raw.FPDFLink_GetAction(link)
         assert (
@@ -132,9 +132,8 @@ def test_business_brief_builds_with_one_letter_page_and_accepted_values(tmp_path
     )
     assert repository_link == "https://github.com/rihua-tech/hillstrom-ab-testing"
     assert repository_link in content
-    assert (
-        "Contribution is modeled. Actual profit and ROI were not measured." in content
-    )
+    assert "Incremental revenue per assigned customer EXPLORATORY" in content
+    assert "actual margins, costs, profit and ROI were not measured." in content
 
     business = read_json("business-impact-results.json")
     accepted = business["accepted"]
@@ -142,22 +141,28 @@ def test_business_brief_builds_with_one_letter_page_and_accepted_values(tmp_path
     for row in business["conversion_impact"]:
         low, high = row["newcombe_95_ci_per_1000"]
         assert f"{row['incremental_per_1000']:+.2f}" in content
-        assert f"[{low:.2f}, {high:.2f}]" in content
+        assert f"{low:.2f} to {high:.2f}" in content
     for row in accepted["revenue"]:
         low, high = row["welch_95_ci"]
-        assert f"${row['incremental_usd_per_customer']:.4f}" in content
-        assert f"[${low:.4f}, ${high:.4f}]" in content
+        assert f"${row['incremental_usd_per_customer']:.2f}" in content
+        assert f"${low:.2f} to ${high:.2f}" in content
     inputs = business["economic_assumptions"]
     assert f"{inputs['target_customers_per_strategy']:,}" in content
     assert all(f"{margin:.0%}" in content for margin in inputs["margins"])
     assert all(f"${cost:.2f}" in content for cost in inputs["email_costs_usd"])
+    break_even = {
+        row["arm"]: row["cost_per_customer_usd"]
+        for row in business["break_even"]
+        if row["margin"] == inputs["margins"][1]
+    }
+    assert f"${break_even['M']:.2f} / ${break_even['W']:.2f}" in content
     for row in business["contribution_scenarios"]:
         point = row["net_contribution_usd"]
-        sign = "-" if point < 0 else ""
-        assert f"{sign}${abs(point):,.2f}" in content
+        sign = "−" if point < 0 else ""
+        assert f"{sign}${abs(point):,.0f}" in content
         if (row["margin"], row["cost_per_customer_usd"]) == (
             inputs["margins"][1],
             inputs["email_costs_usd"][1],
         ):
             low, high = row["welch_bound_scenarios_usd"]
-            assert f"[${low:,.2f}, ${high:,.2f}]" in content
+            assert f"(range ${low:,.0f} to ${high:,.0f})" in content
