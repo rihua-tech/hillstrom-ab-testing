@@ -26,11 +26,13 @@ MUTED = HexColor("#5A6B7B")
 ACCENT = HexColor("#0E6B74")
 RULE = HexColor("#D8E1E8")
 PANEL = HexColor("#F3F7F9")
+FRAME = HexColor("#9AA9B6")
 POS = ((235, 243, 250), (55, 116, 172))  # light to dark blue
 NEG = ((251, 236, 228), (201, 102, 52))  # light to dark orange
 
 PAGE_W, PAGE_H = letter
-LEFT, RIGHT = 40, PAGE_W - 40
+INSET = 14
+LEFT, RIGHT = 38, PAGE_W - 38
 ARMS = {"M": "Men's email", "W": "Women's email"}
 
 
@@ -45,7 +47,7 @@ def pct(value):
 
 
 # ---------------------------------------------------------------- drawing
-def text(page, x, y, value, size=9.5, *, bold=False, fill=INK, align="left"):
+def text(page, x, y, value, size=10, *, bold=False, fill=INK, align="left"):
     page.setFillColor(fill)
     page.setFont("Helvetica-Bold" if bold else "Helvetica", size)
     if align == "center":
@@ -56,18 +58,35 @@ def text(page, x, y, value, size=9.5, *, bold=False, fill=INK, align="left"):
         page.drawString(x, y, value)
 
 
+def wrapped(page, x, y, value, size, width, *, bold=False, fill=INK, leading=None):
+    """Draw ``value`` word-wrapped to ``width``; return the baseline below it."""
+    font = "Helvetica-Bold" if bold else "Helvetica"
+    leading = leading or size * 1.32
+    line = ""
+    for word in value.split():
+        trial = f"{line} {word}".strip()
+        if line and page.stringWidth(trial, font, size) > width:
+            text(page, x, y, line, size, bold=bold, fill=fill)
+            y -= leading
+            line = word
+        else:
+            line = trial
+    text(page, x, y, line, size, bold=bold, fill=fill)
+    return y - leading
+
+
 def heading(page, y, label):
-    text(page, LEFT, y, label.upper(), 9, bold=True, fill=ACCENT)
+    text(page, LEFT, y, label.upper(), 10.5, bold=True, fill=ACCENT)
     page.setStrokeColor(RULE)
-    page.setLineWidth(0.8)
-    page.line(LEFT, y - 6, RIGHT, y - 6)
+    page.setLineWidth(0.9)
+    page.line(LEFT, y - 7, RIGHT, y - 7)
 
 
 def tag(page, x, y, label, fill):
-    width = page.stringWidth(label, "Helvetica-Bold", 6.5) + 8
+    width = page.stringWidth(label, "Helvetica-Bold", 7.5) + 10
     page.setFillColor(fill)
-    page.roundRect(x, y - 2.5, width, 10, 2.5, stroke=0, fill=1)
-    text(page, x + 4, y, label, 6.5, bold=True, fill=white)
+    page.roundRect(x, y - 3, width, 12, 3, stroke=0, fill=1)
+    text(page, x + 5, y, label, 7.5, bold=True, fill=white)
 
 
 def shade(value, limit):
@@ -89,169 +108,108 @@ def load(path):
     return doc, conv, per1000, revenue
 
 
+def is_(value, target):
+    return abs(value - target) < 1e-12
+
+
 # ---------------------------------------------------------------- page parts
+def frame(page):
+    """A visible page edge, so the brief reads as a page on white viewers."""
+    page.setStrokeColor(FRAME)
+    page.setLineWidth(1)
+    page.rect(INSET, INSET, PAGE_W - 2 * INSET, PAGE_H - 2 * INSET, stroke=1, fill=0)
+
+
 def header(page, doc):
-    band = 132
+    top, band = PAGE_H - INSET, 112
     page.setFillColor(NAVY)
-    page.rect(0, PAGE_H - band, PAGE_W, band, stroke=0, fill=1)
+    page.rect(INSET, top - band, PAGE_W - 2 * INSET, band, stroke=0, fill=1)
     text(
         page,
         LEFT,
-        PAGE_H - 34,
+        top - 26,
         "BUSINESS DECISION BRIEF  ·  HILLSTROM EMAIL EXPERIMENT",
-        7.5,
+        8.5,
         bold=True,
         fill=HexColor("#9FC3D6"),
     )
-    text(
-        page,
-        LEFT,
-        PAGE_H - 62,
-        "Both promotional emails increased purchases.",
-        20,
-        bold=True,
-        fill=white,
-    )
-    text(
-        page,
-        LEFT,
-        PAGE_H - 86,
-        "Whether they pay off depends on email cost and margin.",
-        20,
-        bold=True,
-        fill=HexColor("#BFD9E6"),
-    )
+    text(page, LEFT, top - 50, "Both promotional emails increased purchases.", 19,
+         bold=True, fill=white)
+    text(page, LEFT, top - 72, "Whether they pay off depends on email cost and margin.",
+         19, bold=True, fill=HexColor("#BFD9E6"))
     n = doc["accepted"]["historical_total_randomized"]
     text(
         page,
         LEFT,
-        PAGE_H - 112,
+        top - 95,
         f"Randomized experiment: {n:,} customers, three arms (men's email, "
         "women's email, no email), two-week purchase window.",
-        9,
+        10,
         fill=HexColor("#DCE8EF"),
     )
-
-
-def kpis(page, per1000, doc):
-    top = PAGE_H - 150
-    height, gap = 66, 12
-    width = (RIGHT - LEFT - 2 * gap) / 3
-    breakeven = {
-        row["arm"]: row["cost_per_customer_usd"]
-        for row in doc["break_even"]
-        if abs(row["margin"] - 0.4) < 1e-12
-    }
-    cards = [
-        (
-            ARMS["M"],
-            f"+{per1000['M']['incremental_per_1000']:.2f}",
-            "incremental purchases per 1,000 customers",
-            "Individual 95% CI {:.2f} to {:.2f}".format(
-                *per1000["M"]["newcombe_95_ci_per_1000"]
-            ),
-        ),
-        (
-            ARMS["W"],
-            f"+{per1000['W']['incremental_per_1000']:.2f}",
-            "incremental purchases per 1,000 customers",
-            "Individual 95% CI {:.2f} to {:.2f}".format(
-                *per1000["W"]["newcombe_95_ci_per_1000"]
-            ),
-        ),
-        (
-            "Break-even email cost",
-            f"{money(breakeven['M'])} / {money(breakeven['W'])}",
-            "per customer, men's / women's email",
-            "at an assumed 40% margin, before fixed costs",
-        ),
-    ]
-    for index, (label, big, unit, note) in enumerate(cards):
-        x = LEFT + index * (width + gap)
-        page.setFillColor(PANEL)
-        page.roundRect(x, top - height, width, height, 5, stroke=0, fill=1)
-        page.setFillColor(ACCENT)
-        page.rect(x, top - height, 3, height, stroke=0, fill=1)
-        text(page, x + 12, top - 15, label, 8, bold=True, fill=MUTED)
-        text(page, x + 12, top - 36, big, 17 if index < 2 else 15, bold=True)
-        text(page, x + 12, top - 49, unit, 7.5, fill=INK)
-        text(page, x + 12, top - 59, note, 7, fill=MUTED)
-    return top - height
+    return top - band
 
 
 def evidence(page, y, per1000, revenue):
     heading(page, y, "What the experiment showed (each email vs. no email)")
-    y -= 24
-    col_m, col_w = 380, 500
-    text(page, col_m, y, ARMS["M"], 8.5, bold=True, align="center")
-    text(page, col_w, y, ARMS["W"], 8.5, bold=True, align="center")
+    y -= 26
+    col_m, col_w = 402, 512
+    text(page, col_m, y, ARMS["M"], 10, bold=True, fill=MUTED, align="center")
+    text(page, col_w, y, ARMS["W"], 10, bold=True, fill=MUTED, align="center")
 
-    rows = []
+    conv_cells = []
     for arm in ARMS:
         low, high = per1000[arm]["newcombe_95_ci_per_1000"]
-        rows.append(
+        conv_cells.append(
             (f"+{per1000[arm]['incremental_per_1000']:.2f}", f"{low:.2f} to {high:.2f}")
         )
-    conv_cells = rows
-    rows = []
+    rev_cells = []
     for arm in ARMS:
         n = revenue[arm]["target_customers"]
         low, high = (v / n for v in revenue[arm]["welch_95_ci_usd"])
-        rows.append(
-            (
-                money(revenue[arm]["incremental_usd"] / n),
-                f"{money(low)} to {money(high)}",
-            )
-        )
-    rev_cells = rows
+        point = money(revenue[arm]["incremental_usd"] / n)
+        rev_cells.append((point, f"{money(low)} to {money(high)}"))
 
     for label, sub, cells, badge, color in (
         (
             "Incremental purchases per 1,000 customers",
-            "Individual 95% Newcombe CI; Holm-adjusted test across both emails",
+            ["Individual 95% Newcombe CI;", "Holm-adjusted test across both emails"],
             conv_cells,
             "PRIMARY",
             ACCENT,
         ),
         (
             "Incremental revenue per assigned customer",
-            "Individual 95% Welch CI; includes customers who spent $0",
+            ["Individual 95% Welch CI;", "includes customers who spent $0"],
             rev_cells,
             "EXPLORATORY",
             MUTED,
         ),
     ):
-        y -= 26
-        text(page, LEFT, y, label, 9.5, bold=True)
-        tag(
-            page,
-            LEFT + page.stringWidth(label, "Helvetica-Bold", 9.5) + 6,
-            y + 0.5,
-            badge,
-            color,
-        )
-        text(page, LEFT, y - 11, sub, 7.5, fill=MUTED)
+        y -= 31
+        page.setFillColor(PANEL)
+        page.roundRect(LEFT, y - 30, RIGHT - LEFT, 46, 4, stroke=0, fill=1)
+        text(page, LEFT + 10, y, label, 11, bold=True)
+        tag(page, LEFT + 14 + page.stringWidth(label, "Helvetica-Bold", 11), y + 0.5,
+            badge, color)
+        text(page, LEFT + 10, y - 14, " ".join(sub), 8.8, fill=MUTED)
         for x, (value, ci) in zip((col_m, col_w), cells, strict=True):
-            text(page, x, y, value, 11, bold=True, align="center")
-            text(page, x, y - 11, ci, 7.5, fill=MUTED, align="center")
-        y -= 8
+            text(page, x, y - 2, value, 17, bold=True, align="center")
+            text(page, x, y - 17, ci, 9, fill=MUTED, align="center")
+        y -= 18
     return y - 34
 
 
 def economics(page, y, doc):
-    heading(
-        page,
-        y,
-        "When does sending pay off? Hypothetical contribution per 10,000 customers",
-    )
-    y -= 18
-    text(
+    heading(page, y, "When does sending pay off? Contribution per 10,000 customers")
+    y = wrapped(
         page,
         LEFT,
-        y,
-        "Contribution = N × (margin × revenue gain - email cost), both per customer, "
-        "N = 10,000. Margins and costs are assumed; fixed costs excluded.",
-        7.8,
+        y - 22,
+        "Contribution = N × (margin × revenue gain - email cost), per customer, "
+        "N = 10,000. Assumed margins and costs; excludes fixed costs.",
+        9,
+        RIGHT - LEFT,
         fill=MUTED,
     )
     margins = doc["economic_assumptions"]["margins"]
@@ -264,34 +222,20 @@ def economics(page, y, doc):
     breakeven = {
         (r["arm"], r["margin"]): r["cost_per_customer_usd"] for r in doc["break_even"]
     }
-    cell_w, cell_h, label_w = 62, 24, 40
+    cell_w, cell_h, label_w = 68, 24, 40
 
-    y -= 22
+    y -= 10
     for x0, arm in ((LEFT, "M"), (316, "W")):
-        text(page, x0, y, ARMS[arm], 9.5, bold=True)
-        text(
-            page,
-            x0 + label_w + 1.5 * cell_w,
-            y - 13,
-            "Email cost per customer",
-            7,
-            fill=MUTED,
-            align="center",
-        )
-        text(page, x0, y - 24, "Margin", 7, fill=MUTED)
+        text(page, x0, y, ARMS[arm], 11, bold=True)
+        text(page, x0 + label_w + 1.5 * cell_w, y - 15, "Email cost per customer", 8.5,
+             fill=MUTED, align="center")
+        text(page, x0, y - 28, "Margin", 8.5, fill=MUTED)
         for c, cost in enumerate(costs):
-            text(
-                page,
-                x0 + label_w + c * cell_w + cell_w / 2,
-                y - 24,
-                money(cost),
-                7.5,
-                bold=True,
-                align="center",
-            )
+            text(page, x0 + label_w + c * cell_w + cell_w / 2, y - 28, money(cost), 9.5,
+                 bold=True, align="center")
         for m, margin in enumerate(margins):
-            top = y - 30 - m * (cell_h + 2)
-            text(page, x0, top - 14, pct(margin), 8, bold=True)
+            top = y - 34 - m * (cell_h + 2)
+            text(page, x0, top - 16, pct(margin), 10, bold=True)
             for c, cost in enumerate(costs):
                 row = grid[(arm, margin, cost)]
                 value = row["net_contribution_usd"]
@@ -301,67 +245,60 @@ def economics(page, y, doc):
                 page.rect(left, top - cell_h, cell_w - 2, cell_h, stroke=0, fill=1)
                 uncertain = row["category"] == "uncertain_including_break_even"
                 label = money(value, 0) + ("*" if uncertain else "")
-                if abs(margin - 0.4) < 1e-12 and abs(cost - 0.05) < 1e-12:
+                if is_(margin, 0.4) and is_(cost, 0.05):
                     page.setStrokeColor(NAVY)
-                    page.setLineWidth(1.4)
+                    page.setLineWidth(1.6)
                     page.rect(left, top - cell_h, cell_w - 2, cell_h, stroke=1, fill=0)
-                text(
-                    page,
-                    left + (cell_w - 2) / 2,
-                    top - 14,
-                    label,
-                    8,
-                    bold=not uncertain,
-                    fill=white if t > 0.6 else INK,
-                    align="center",
-                )
-        be = "  ".join(f"{pct(m)}: {money(breakeven[(arm, m)])}" for m in margins)
-        text(
-            page,
-            x0,
-            y - 30 - 3 * (cell_h + 2) - 10,
-            f"Break-even cost  {be}",
-            7,
-            fill=MUTED,
-        )
-    bottom = y - 30 - 3 * (cell_h + 2) - 26
-    text(
+                text(page, left + (cell_w - 2) / 2, top - 16, label, 10,
+                     bold=not uncertain, fill=white if t > 0.6 else INK, align="center")
+        be = "   ".join(f"{pct(m)}: {money(breakeven[(arm, m)])}" for m in margins)
+        text(page, x0, y - 34 - 3 * (cell_h + 2) - 12, f"Break-even cost   {be}", 8.8,
+             fill=MUTED)
+    y = y - 34 - 3 * (cell_h + 2) - 28
+    y = wrapped(
         page,
         LEFT,
-        bottom,
+        y,
         "Blue = gain, orange = loss (point estimates, shared scale).  * The individual "
         "Welch-based range includes zero, so the sign is uncertain.",
-        7,
+        8.8,
+        RIGHT - LEFT,
         fill=MUTED,
     )
+
     mid = {
         r["arm"]: r
         for r in doc["contribution_scenarios"]
-        if abs(r["margin"] - 0.4) < 1e-12
-        and abs(r["cost_per_customer_usd"] - 0.05) < 1e-12
+        if is_(r["margin"], 0.4) and is_(r["cost_per_customer_usd"], 0.05)
     }
-    parts = []
-    for arm in ARMS:
-        low, high = mid[arm]["welch_bound_scenarios_usd"]
-        parts.append(
-            f"{ARMS[arm]} {money(mid[arm]['net_contribution_usd'], 0)} "
-            f"(range {money(low, 0)} to {money(high, 0)})"
-        )
-    text(
-        page,
-        LEFT,
-        bottom - 12,
-        "Outlined example, 40% margin and $0.05 cost:  " + ";  ".join(parts),
-        7.5,
-        bold=True,
-        fill=INK,
-    )
-    return bottom - 40
+    be40 = {arm: breakeven[(arm, 0.4)] for arm in ARMS}
+    lines = [
+        f"Break-even email cost at 40% margin: {money(be40['M'])} / {money(be40['W'])} "
+        "per customer (men's / women's), before fixed costs.",
+    ]
+    example = [
+        f"{ARMS[arm]} {money(mid[arm]['net_contribution_usd'], 0)} (range "
+        f"{money(mid[arm]['welch_bound_scenarios_usd'][0], 0)} to "
+        f"{money(mid[arm]['welch_bound_scenarios_usd'][1], 0)})"
+        for arm in ARMS
+    ]
+    lead = "Outlined example, 40% margin and $0.05 cost:  "
+    lines += [lead + example[0] + ";", example[1]]
+    box_top = y + 6
+    page.setFillColor(HexColor("#E8F2F3"))
+    page.roundRect(LEFT, box_top - 56, RIGHT - LEFT, 54, 4, stroke=0, fill=1)
+    page.setFillColor(ACCENT)
+    page.rect(LEFT, box_top - 56, 3, 54, stroke=0, fill=1)
+    indent = page.stringWidth(lead, "Helvetica-Bold", 9.5)
+    for k, line in enumerate(lines):
+        x = LEFT + 12 + (indent if k == 2 else 0)
+        text(page, x, box_top - 16 - k * 15, line, 9.5, bold=True, fill=INK)
+    return box_top - 56 - 24
 
 
 def recommendation(page, y):
     heading(page, y, "Recommendation")
-    y -= 22
+    y -= 23
     steps = [
         "Keep both emails under consideration; "
         "they were not compared directly with each other.",
@@ -371,25 +308,17 @@ def recommendation(page, y):
     ]
     for number, step in enumerate(steps, 1):
         page.setFillColor(ACCENT)
-        page.circle(LEFT + 6, y + 3, 6, stroke=0, fill=1)
-        text(
-            page,
-            LEFT + 6,
-            y + 0.5,
-            str(number),
-            7.5,
-            bold=True,
-            fill=white,
-            align="center",
-        )
-        text(page, LEFT + 18, y, step, 9)
+        page.circle(LEFT + 7, y + 3.5, 7, stroke=0, fill=1)
+        text(page, LEFT + 7, y + 0.5, str(number), 8.5, bold=True, fill=white,
+             align="center")
+        text(page, LEFT + 22, y, step, 10.5)
         y -= 18
-    return y - 22
+    return y - 14
 
 
 def limits_and_footer(page, y):
     heading(page, y, "Limitations")
-    y -= 18
+    y -= 23
     for line in (
         "Historical 2008 experiment: today's customers, creative and "
         "deliverability may differ.",
@@ -398,29 +327,28 @@ def limits_and_footer(page, y):
         "Unsubscribes and other guardrail metrics are not available in the dataset. "
         "Intervals reflect sampling uncertainty only.",
     ):
-        text(page, LEFT, y, "•  " + line, 8.5, fill=INK)
-        y -= 13
+        text(page, LEFT, y, "•  " + line, 9.5, fill=INK)
+        y -= 14
 
     page.setStrokeColor(RULE)
-    page.line(LEFT, 52, RIGHT, 52)
+    page.line(LEFT, 60, RIGHT, 60)
     text(
         page,
         LEFT,
-        40,
+        46,
         "Methods: intention-to-treat; two-proportion score tests with Newcombe "
         "intervals and Holm correction; Welch intervals for revenue.",
-        6.8,
+        8,
         fill=MUTED,
     )
     data = "Data: Kevin Hillstrom, MineThatData E-Mail Analytics Challenge (2008)."
-    text(page, LEFT, 29, data, 6.8, fill=MUTED)
-    page.linkURL(
-        DATA_URL, (LEFT, 26, LEFT + page.stringWidth(data, "Helvetica", 6.8), 36)
-    )
+    text(page, LEFT, 31, data, 8, fill=MUTED)
+    data_width = page.stringWidth(data, "Helvetica", 8)
+    page.linkURL(DATA_URL, (LEFT, 27, LEFT + data_width, 39))
     repo = f"Code and full analysis: {REPO_URL}"
-    text(page, RIGHT, 29, repo, 6.8, bold=True, fill=ACCENT, align="right")
-    width = page.stringWidth(repo, "Helvetica-Bold", 6.8)
-    page.linkURL(REPO_URL, (RIGHT - width, 26, RIGHT, 36))
+    text(page, RIGHT, 31, repo, 8, bold=True, fill=ACCENT, align="right")
+    width = page.stringWidth(repo, "Helvetica-Bold", 8)
+    page.linkURL(REPO_URL, (RIGHT - width, 27, RIGHT, 39))
 
 
 # ---------------------------------------------------------------- entry point
@@ -431,8 +359,8 @@ def build(results=RESULTS, output=OUTPUT):
     page = Canvas(str(output), pagesize=letter, invariant=1)
     page.setTitle("Business Decision Brief: Hillstrom Email Experiment")
     page.setAuthor("Rihua Van Steenburgh")
-    header(page, doc)
-    y = kpis(page, per1000, doc) - 32
+    frame(page)
+    y = header(page, doc) - 26
     y = evidence(page, y, per1000, revenue)
     y = economics(page, y, doc)
     y = recommendation(page, y)
