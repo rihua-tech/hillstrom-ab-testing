@@ -131,38 +131,46 @@ def test_business_brief_builds_with_one_letter_page_and_accepted_values(tmp_path
         REPORTS / "business-decision-brief.pdf"
     )
     assert repository_link == "https://github.com/rihua-tech/hillstrom-ab-testing"
+    content = " ".join(content.split())
     assert repository_link in content
-    assert "Incremental revenue per assigned customer EXPLORATORY" in content
+    assert "Revenue is exploratory and includes $0 spenders." in content
     assert "actual margins, costs, profit and ROI were not measured." in content
+    assert "a new randomized test with a no-email holdout" in content
 
     business = read_json("business-impact-results.json")
     accepted = business["accepted"]
     assert f"{accepted['historical_total_randomized']:,}" in content
+    for arm in read_json("primary-inference-results.json")["arms"]:
+        assert f"conversion: {arm['conversion_rate']:.2%}" in content or (
+            f"conversion {arm['conversion_rate']:.2%}" in content
+        )
     for row in business["conversion_impact"]:
         low, high = row["newcombe_95_ci_per_1000"]
         assert f"{row['incremental_per_1000']:+.2f}" in content
-        assert f"{low:.2f} to {high:.2f}" in content
+        assert f"95% CI {low:.2f} to {high:.2f}" in content
     for row in accepted["revenue"]:
         low, high = row["welch_95_ci"]
-        assert f"${row['incremental_usd_per_customer']:.2f}" in content
-        assert f"${low:.2f} to ${high:.2f}" in content
+        assert f"+${row['incremental_usd_per_customer']:.2f}" in content
+        assert f"Exploratory 95% CI ${low:.2f} to ${high:.2f}" in content
+
     inputs = business["economic_assumptions"]
-    assert f"{inputs['target_customers_per_strategy']:,}" in content
-    assert all(f"{margin:.0%}" in content for margin in inputs["margins"])
-    assert all(f"${cost:.2f}" in content for cost in inputs["email_costs_usd"])
-    break_even = {
-        row["arm"]: row["cost_per_customer_usd"]
-        for row in business["break_even"]
-        if row["margin"] == inputs["margins"][1]
-    }
-    assert f"${break_even['M']:.2f} / ${break_even['W']:.2f}" in content
+    margin, cost = inputs["margins"][1], inputs["email_costs_usd"][1]
+    assert f"{inputs['target_customers_per_strategy']:,} assigned customers" in content
+    assert f"at {margin:.0%} margin and ${cost:.2f} email cost" in content
     for row in business["contribution_scenarios"]:
-        point = row["net_contribution_usd"]
-        sign = "−" if point < 0 else ""
-        assert f"{sign}${abs(point):,.0f}" in content
-        if (row["margin"], row["cost_per_customer_usd"]) == (
-            inputs["margins"][1],
-            inputs["email_costs_usd"][1],
-        ):
+        if (row["margin"], row["cost_per_customer_usd"]) == (margin, cost):
             low, high = row["welch_bound_scenarios_usd"]
-            assert f"(range ${low:,.0f} to ${high:,.0f})" in content
+            assert f"${row['net_contribution_usd']:,.0f}" in content
+            assert f"Range ${low:,.0f} to ${high:,.0f}" in content
+    for row in business["break_even"]:
+        if row["margin"] == margin:
+            assert f"${row['cost_per_customer_usd']:.2f}" in content
+    scenarios = business["contribution_scenarios"]
+    positive = sum(row["net_contribution_usd"] > 0 for row in scenarios)
+    uncertain = sum(
+        row["category"] == "uncertain_including_break_even" for row in scenarios
+    )
+    assert (
+        f"Across all {len(scenarios)} cost-and-margin scenarios, {positive} have a "
+        f"positive point estimate and {uncertain} have an uncertain sign."
+    ) in content

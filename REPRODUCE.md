@@ -121,7 +121,7 @@ git diff --check
 
 To regenerate the portfolio copy deliberately, run
 `python -m src.generate_business_brief` from the repository root. The build
-reads only the accepted business JSON. Validate the one-page US Letter layout
+reads only the accepted business and primary-inference JSON files. Validate the one-page US Letter layout
 and selectable numbers with the PDF test, then render a PNG with
 `pypdfium2` for a visual pass:
 
