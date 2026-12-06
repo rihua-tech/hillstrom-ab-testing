@@ -19,8 +19,8 @@ those economics.
 ### Q1. Do promotional emails increase purchase conversion?
 
 **Yes. Both email assignments increased two-week purchase conversion
-compared with no email.** Each comparison met the prespecified confirmatory
-rule after Holm correction.
+compared with no email.** Each was tested separately against the no-email
+control and met the prespecified confirmatory rule after Holm correction.
 
 | Email strategy | Conversion rate | Additional buyers per 1,000 | Individual 95% CI |
 |---|---:|---:|---:|
@@ -28,12 +28,10 @@ rule after Holm correction.
 | Men's email | 1.25% | +6.81 | 5.01–8.64 |
 | Women's email | 0.88% | +3.11 | 1.50–4.75 |
 
-The estimates use **intention-to-treat**: all customers are analyzed as assigned.
-The table gives individual Newcombe intervals for additional buyers per 1,000
-assigned customers. The chart expresses the same gains in percentage points.
-Dots show the estimated gains, and bars show the uncertainty around each estimate.
-Zero denotes no difference versus the no-email group. Both intervals lie above
-zero. Each strategy was tested against the shared control.
+**Intention-to-treat** keeps all customers in their assigned groups. The table
+shows individual Newcombe intervals for additional buyers per 1,000. The chart
+shows the same gains in percentage points, where zero means no change versus
+the control.
 
 ![Estimated two-week purchase conversion gains versus no email, with individual Newcombe intervals](figures/primary-conversion.svg)
 
@@ -43,19 +41,19 @@ zero. Each strategy was tested against the shared control.
 scenario.** Assume 10,000 comparable customers per strategy, a 40% contribution
 margin, and a $0.05 email cost per customer. The model excludes fixed costs.
 
-| Strategy | Incremental revenue/customer | Modeled net contribution | Break-even cost/customer |
-|---|---:|---:|---:|
-| Men's email | +$0.77 | $2,579 | $0.31 |
-| Women's email | +$0.42 | $1,198 | $0.17 |
+| Metric (USD) | Men's email | Women's email |
+|---|---:|---:|
+| Incremental revenue per customer | +0.77 | +0.42 |
+| Individual 95% Welch interval | 0.49–1.05 | 0.17–0.68 |
+| Modeled net contribution | 2,579 | 1,198 |
+| Welch-bound contribution range | 1,441–3,718 | 176–2,219 |
+| Break-even cost per customer | 0.31 | 0.17 |
 
-The exploratory revenue estimates compare average spending per assigned
-customer with no email and include zero spenders. The individual 95% Welch
-revenue intervals are $0.49–$1.05 for men's email and $0.17–$0.68 for women's email.
-
-Applying the assumed margin and cost to the Welch endpoints gives modeled
-contribution ranges of $1,441–$3,718 for men's email and $176–$2,219 for women's email.
-The break-even figures are point estimates of the email cost per customer at
-which modeled contribution reaches zero under the assumed margin.
+Exploratory revenue estimates compare spending per assigned customer with
+no email and include zero spenders. The contribution ranges apply the assumed
+margin and cost to the revenue interval bounds. Each break-even cost is the
+point estimate at which modeled contribution reaches zero. The experiment
+measured neither profit nor ROI.
 
 <!-- headlines:end -->
 
@@ -81,9 +79,8 @@ statistically superior.
 
 ## Data & Experimental Design
 
-The 2008 Hillstrom experiment randomized 64,000 customers across three arms:
-an email featuring men's merchandise, an email featuring women's merchandise,
-and no email. Outcomes were tracked for two weeks after the campaign.
+In 2008, the Hillstrom experiment assigned customers to an email featuring
+men's merchandise, an email featuring women's merchandise, or no email.
 Purchase conversion was the primary outcome. Website visits and revenue per
 assigned customer were secondary.
 

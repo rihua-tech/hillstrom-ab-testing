@@ -49,6 +49,13 @@ separately against Control.
 Dataset: Kevin Hillstrom, [MineThatData E-Mail Analytics and Data Mining Challenge](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
 (2008). See the [usage and attribution policy](../data/README.md).
 
-Planned release asset: [one-page business brief](business-decision-brief.pdf).
-Publication is pending independent review, owner acceptance, merge, and green
-main CI.
+## Published release and current brief
+
+The [published v1.0.0 release](https://github.com/rihua-tech/hillstrom-ab-testing/releases/tag/v1.0.0)
+includes the original [Business Decision Brief PDF](https://github.com/rihua-tech/hillstrom-ab-testing/releases/download/v1.0.0/business-decision-brief.pdf)
+as its historical release asset.
+
+[PR #14](https://github.com/rihua-tech/hillstrom-ab-testing/pull/14) later
+redesigned the brief on `main`. The current
+[canonical PDF](business-decision-brief.pdf) and
+[repository-root copy](../business-decision-brief.pdf) are byte-identical.
