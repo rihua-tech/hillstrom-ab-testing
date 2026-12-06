@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R
+/F1 2 0 R /F2 3 0 R
 >>
 endobj
 2 0 obj
@@ -17,26 +17,21 @@ endobj
 endobj
 4 0 obj
 <<
-/BaseFont /Symbol /Name /F3 /Subtype /Type1 /Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
+>> /Border [ 0 0 0 ] /Rect [ 40 40 285.07 53 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
->> /Border [ 0 0 0 ] /Rect [ 40 26 256.1516 36 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/rihua-tech/hillstrom-ab-testing)
+>> /Border [ 0 0 0 ] /Rect [ 218.444 26 572 39 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/rihua-tech/hillstrom-ab-testing)
->> /Border [ 0 0 0 ] /Rect [ 336.6112 26 572 36 ] /Subtype /Link /Type /Annot
->>
-endobj
-7 0 obj
-<<
-/Annots [ 5 0 R 6 0 R ] /Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Annots [ 4 0 R 5 0 R ] /Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -44,53 +39,287 @@ endobj
 >> /Type /Page
 >>
 endobj
-8 0 obj
+7 0 obj
 <<
-/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
 >>
 endobj
-9 0 obj
+8 0 obj
 <<
 /Author (Rihua Van Steenburgh) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (unspecified) /Title (Business Decision Brief: Hillstrom Email Experiment) /Trapped /False
 >>
 endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
 10 0 obj
 <<
-/Count 1 /Kids [ 7 0 R ] /Type /Pages
->>
-endobj
-11 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 4219
+/Length 8011
 >>
 stream
-Gau`WgN)%.&q0LUoKuNGA7_20!K]uiC<LU]Z"d`0ALj7@._j=CD/k:C>pL0*oC^iIJ2^Vs-(D5&WJLmeqLUoe34OWmMgq,nHSPj$3/3(3$lFci2)*tp(k7+qGgC@3`I/%&;m%2JE4?^)VBEY,>MuDOiW&Zbo/Pec>ef$7'_`j`_=<f[>m3u"J"Uq'n/Y(m6E:.U12Dhf_3Y1]kO@Wo[u8YunDXL5%?EspUU*noGWm$p#.Wa:#<3cQq/S2R5<FGTal*Ner9*D8Huq,+*P[<u+#&.6P0k<JdjX?2l/cBf@a?ohZZ68ZGrF!k,[3Yc`:GBK$V2%s4H>;D$Fe3+1;g00C$BYc&\8sqQ#7Fh'=o_ogZuk.,2M-hEB/qu^q]<r2S+\1qAQ7$D7l5OO=cD?0Zf1bU;[i/;1=][3`](]KI$M)i*s&[cf\3WFti3(N3DOMCCO-ll%F*lT?WS7d+e?YD4E!FGYu0[,mLN1GZben2NRH=J<o>;$rK2Ai:7>koT-j+3In`Cdp-GGlLHNUFI2CP`UTRC:VpChqX-D9KErd<ciZ^#i@j.]pZQ&s4d<[4q&Xa6j5GL!R:=Whgs@uSmY98u!)_Lb&MTU=eP50$qV/S!&pBraV?DV!.\aq9%%rN#:N.nS)Us3/;gmoZH`gD8l3hB^rIdkOISBHIH^$On1`-j]*>_!e9O"E`(8(X::fX68[YO/""3`m2Kt0IHRA1gX>&p92V,3d@;/1;>j%LrH@V34-iIn6iTUDtam5f#*:#[b#s/DN=m3%d5-k@_,L7T0]Z]RM0$!QL:+B!c5+kfuq7#.IN;B.gYOUR36d:/RB8>]&0*6QlP1]lpO%*B!n<+9&;F06GBcM+t:3_Egl1I1X8[)-lYdgP!sR6aYj6Nal:)BcMX#*$#E6><RC!4b#*^mT8i_<>"FF1.5Dbme$0bF3fN>KnYT.Ub@Wg\u'mpm/GH@*_!^3aff(]j7F[K7BYn8cm=II3h02r;W#hN<,(e"EUA3#pC9qDI(_rgt!>shii18?q4r';+pbuL6oX*#s_PrqrZ&8DndMFb8TlX)I't]Xs<"T>JYSDF':Lr2<R]jV6+?0fdgLB[^Z4gY/9emK:W&rONA@F/Dr`:L\Z!UrXlW]`,<BB^gud+6`nSLrfueo$k<8eRGS\UCF'_n$0W,B#@Q!UTZ]NF!e-ou!^@kI##S5Kk=Chjqq<g2!F3Uq)+?4SM%?PC43@4V$>^f&->??`;nS,$a"T[u[`C+,*1qX$IR5YF4?P[5h"]bC%\0,Y`oYqb>==2u0b/d!KShXYs,)lqcE[p5J@S60]Lq-l$]G38I-:T\k^b+Hj8(7@1"C[a"50VA@.nZFf(&Z)+'L74/L4R4Ts.Pd).e%[4kSd]3?el/!@Oc1LCQaG2fZ&2&06q'-4^rZ;Z2OYR\5'rT_UQH2`JgM[(.>cQbj9@5`,>QA^m*sQ;@rR'bZf,k!e5hTmgIIfX=XE?WM#PeCJJPW0O3mB_cH0jlutDR997M&q^S,V2?Jf'm&C(r:f$QJ(*1PX<6q,j1@l@^P[$lqZ+Z>3o?!qIpfW<oui`"C6Lb1$FlgeV3t$F<cFJHT=6_F']r:9CCi[;gFmNu;cpIqJs^]X0q.t`%n*Y]_(&H28]ZJu%j'aW0/!CLI8C&e)J,8?/cdq$,W?)L$Z$R1c9j&_kT8<%+Tn/Z@%+WrlP:+](X6sE1CqT[e5&E%=EPR88;Z!+V,"t+X`WRRZ4q_&[G^_RYs8IRJX+-;Gt,pAl6j_$J(9iCq5^r>PM`gNNO:;T5hjUt-%FQF7?PA?n]TV]iV9M+![,@&"lO`t:1cQaOc--\.G"I/g;D_tKAmXiJMa=W]]WU'islrmn+W+A1d6!')XAs^a"'iQ<t#>8?8I)M#Jp:pQ2f29*+m7sS/_bsOtjcS9?)^anEFb6!>iZ&:SZBGiToIkE;',!^Ynn]Y@gDT`hT<H05u#V3^+X6r&1Du9r)VS=jr"uD\qH?PMu>VY5CsIDYY/UBn!KZa4Vno[r0KA10kQVUMNfiajlPT6K&_?KhDs>&XRDEbr)W'bhY[3B>6=)TTq](k&hR<.1.go4)gqU'RDK4ZXelR2-WEGThV.&ri%\hlL\8h4[7Re6!l<K@%MIn63MVW(8PR0[bW*TbtZP$BgtqJWB57Oj,(]n>YrY2[<0V7GF,.bNP^tT;#"o3B#?Y9QOec@h(%oKGr9cSB>eibF^&Omq]X0QJCtI['DqhpiW<c5ZjgF+p+NWnoGsAh<Hc#a"!K`).6eA's*"=Uog7B$W'i:hd7Rf-[P/T%)WQ"#Yo=9WGT<>P?ENd,3SW'q[V:GV<Xg@Y$p"+LF^BO'YAII.n`CPr6LT6=L24qhk[L=0CK5;5<OgtCO`hPBEhB7,?o>[XK?t,j9"!W<d`$pUJ=$lW$<B#K[bljM%MdC'Fe;t+?uM$h`aIIW=Q,V`&56ol#GteEjakB(JdW=t`Z&\)[slsS&ifGk'!/Z8+IRe\aThTHV^A*g<\[s5L.^b^0p&Kc\_M?\::H%24"@&cd"90A<EF`gl"45W3)?3t1P?tDI'3oH*S>#jVQB7Mjoa/arN`,^>Dh-<4k0WpRf3)r?J^o3l[SaL9.meaY(c/%Y'?=f'jl6.3U9,WS*YXH=L:/>#A*FQs6l^6_@-B-as,H!XkkIamdKh=`Rj+RdSe')`!l;&"d><5)sih=:imN`q@uru741r\]/<P^I6pEA_=!E3_FBSs6$Td#cseSukgk3`h!mP@iJ!Pt3Vt"HVK3rG%aF")@P3%^\Zc*u]:o*.N3)1pMDulbadYZ*g[cACloHV7`e`7.#](X$cD4b!EO.i=A;6Bg--osV%mJ`_ULOD7jJi`llU+e!&1eXe9eEK`eL/ZT8.7=,2V)\=M`mF$7>;(PO0Bd9l4$3_GDM<RO_nbpRho$hC@MAQ*Km6.K!P0U_.\A+U:Uq,[&e8Zf(_3/qZLOVZuq8M6=NH#2FA\<`NQ^>$MCRBZ2I8>KJI>g`;G?GES2RVZWj7Jdq&s&kV]@@A9kPlTk6pO17)osZXcp">a3>m.cXt<`@T0l.27soNA'0M!:O;XM]le8IJ&KdrfoYWBVa0/^OO4JL*AB6`!<[7%nQfF`?`aPB]ZJT96^a=k*a#U/^#tRk`^>?r&0N>Xds.=ZDK(.meleZXd(LmF"ck\j+:T'coX@n]ReC\bI8Pn3_U2\'l/5KBVkJ!J?uJl\,=*c<LOK_PDI,OZ]gU3l)-mP1#6tlP`.JXUNE=K7lP:q@YJ?DUsg]5&NG)m';>EERM4,XZMp9=_*=q;Tt0Kt??`dcIJ/^*N8F,uH.rk;%/dq#C<>,X.dcQQNlekLOA4LE$&c_T\_RA@mE!\0GfYE2C72iUnSNV'';7Rca[*?`'"j$6WVD*+^j6f,Q!.]E5+LNqN1))=4=O3VP`UE/14tMq]K4dJ`rl[gGnV=X>n%@j.Wsp#SH.&C\+R>5AXEJF$=l(\aokkP:4SQm!a*3Tm<E5n<4,*<q[AQ!eXHGZP0Yj7VpRXSm\ION?_(!/q:ttl@:Hk$N[5sFU8:rIGD_:aD-S>nNJj%4:SmErL$lOSf3KuG`'qbt\-NaPiH=-(9J!3qXW>`HMbl;a?Cu3LjtP;1QDT`qZ*Ogo?kM;D^el,Xf&m0X;W+=oL1ZaJ;u3.J9XI1ge+biGmV.H%bLgW2CmdGjojr5#)XB`%o/7;(h5\o_eMbI$fFnL7>R1a\^19EupeQc&b7bkZEGRl^gZR"#X>^C5l*,W)r.m5=Vf@T\H$#=I8U6A"E0$jZqKf"-]\$Ot[d6/dqdN-,QJMk<-B"@E/rR2aG+Fj>+I\P5.84WBl'-JrqcMU&IPtr@krau`A\Qnof[I8ZhQm+7U0(_:'.b*-fppMk)K(j<50XD&o,)8c`,+%f:!jKa)dT;YK/E+d7O=4mdXff?N:S,'%MX29SRV8IJliA'6:6Va,hXBTGIGDZ3L*W^HHL+!4I+Uk$ucRKaI]<c#qT`B[!7XlP_^nBRep[)?P8ekk^U*m@CaX'>tp4`jX'#+@?S)`$'`qG;t&,%+H1&1K:a2+c%1H.--Ygm+4]&$r''3V2nRt>0H0E=\+g1tk;Z&^U<Kt>!)AV6Nb;3\O(#PJ6BOE97-T+kYs"OEBc7Z0]6ls`LJ2rjP-`OocVoj5N)pc9AQ+em]#mHP7$1jkAn?6l]K\Bc_<tT83S:qKGqrSnqdhmX*R$!?p7n[:M?C_qAL$R?(E[;uf)~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.078431 .152941 .231373 rg
+n 14 660 584 118 re f*
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 40 746 Tm (Marketing Campaign A/B/n Testing) Tj T* ET
+.839216 .894118 .937255 rg
+BT /F2 12.5 Tf 15 TL ET
+BT 1 0 0 1 40 727 Tm (Hillstrom Email Experiment  |  Causal Impact Brief) Tj T* ET
+1 1 1 rg
+BT /F2 17 Tf 20.4 TL ET
+BT 1 0 0 1 40 700 Tm (Both emails increased purchase conversion.) Tj T* ET
+.890196 .92549 .952941 rg
+BT /F1 13 Tf 15.6 TL ET
+BT 1 0 0 1 40 680 Tm (Profitability depends on email cost and margin.) Tj T* ET
+.984314 .941176 .85098 rg
+n
+45 606 m
+567 606 l
+569.764 606 572 608.236 572 611 c
+572 641 l
+572 643.764 569.764 646 567 646 c
+45 646 l
+42.236 646 40 643.764 40 641 c
+40 611 l
+40 608.236 42.236 606 45 606 c
+h
+f*
+.478431 .290196 0 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 54 630 Tm (Historical 2008 randomized experiment  |  64,000 customers  |  3 arms  |  2 weeks) Tj T* ET
+.478431 .290196 0 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 615 Tm (Not evidence of current campaign profitability; validate before rollout.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 586 Tm (1. What did the experiment show?) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 567 Tm (No-email control conversion: 0.57%. Each email is compared with control.) Tj T* ET
+.901961 .94902 .945098 rg
+n
+45 441 m
+293 441 l
+295.764 441 298 443.236 298 446 c
+298 548 l
+298 550.764 295.764 553 293 553 c
+45 553 l
+42.236 553 40 550.764 40 548 c
+40 446 l
+40 443.236 42.236 441 45 441 c
+h
+f*
+.043137 .419608 .4 rg
+n 40 549 258 4 re f*
+.078431 .152941 .231373 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 54 531 Tm (Men's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 27 Tf 32.4 TL ET
+BT 1 0 0 1 54 503 Tm (+6.81) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 136 511 Tm (additional buyers) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 136 499 Tm (per 1,000 assigned customers) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 54 485 Tm (95% CI 5.01 to 8.64  |  conversion 1.25%) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 54 476 m 284 476 l S
+.066667 .094118 .152941 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 54 460 Tm (+$0.77) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 110 460 Tm (revenue gain per assigned customer) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 54 448 Tm (Exploratory 95% CI $0.49 to $1.05) Tj T* ET
+.905882 .933333 .968627 rg
+n
+319 441 m
+567 441 l
+569.764 441 572 443.236 572 446 c
+572 548 l
+572 550.764 569.764 553 567 553 c
+319 553 l
+316.236 553 314 550.764 314 548 c
+314 446 l
+314 443.236 316.236 441 319 441 c
+h
+f*
+.121569 .360784 .6 rg
+n 314 549 258 4 re f*
+.078431 .152941 .231373 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 328 531 Tm (Women's email) Tj T* ET
+.121569 .360784 .6 rg
+BT /F2 27 Tf 32.4 TL ET
+BT 1 0 0 1 328 503 Tm (+3.11) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 410 511 Tm (additional buyers) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 410 499 Tm (per 1,000 assigned customers) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 328 485 Tm (95% CI 1.50 to 4.75  |  conversion 0.88%) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 328 476 m 558 476 l S
+.066667 .094118 .152941 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 328 460 Tm (+$0.42) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 384 460 Tm (revenue gain per assigned customer) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 328 448 Tm (Exploratory 95% CI $0.17 to $0.68) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 424 Tm (Both conversion effects passed Holm-adjusted tests. Revenue is exploratory and includes $0 spenders.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 400.35 Tm (2. When could sending pay off?) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 381.35 Tm (Illustrative contribution per 10,000 assigned customers at 40% margin and $0.05 email cost per customer) Tj T* ET
+.933333 .94902 .960784 rg
+n 40 347.35 532 22 re f*
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 52 354.35 Tm (Email strategy) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 314.8345 354.35 Tm (Net contribution*) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 473.0495 354.35 Tm (Break-even cost\206) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 52 329.35 Tm (Men's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 360.246 329.35 Tm ($2,579) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 298.065 316.35 Tm (Range $1,441 to $3,718) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 527.474 329.35 Tm ($0.31) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 309.35 m 572 309.35 l S
+.066667 .094118 .152941 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 52 291.35 Tm (Women's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 360.246 291.35 Tm ($1,198) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 305.988 278.35 Tm (Range $176 to $2,219) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 527.474 291.35 Tm ($0.17) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 271.35 m 572 271.35 l S
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 257.35 Tm (* Range uses the individual 95% Welch revenue CI bounds. \206 Point-estimate cost per customer. Both exclude fixed costs.) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 245 Tm (Across all 18 cost-and-margin scenarios, 15 have a positive point estimate and 5 have an uncertain sign.) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 230.65 Tm (Higher costs or lower margins can reverse these results.) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 216.65 Tm (Revenue is customer spending, not profit; actual margins, costs, profit and ROI were not measured.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 194.65 Tm (3. Recommended next step) Tj T* ET
+.901961 .94902 .945098 rg
+n
+45 137.65 m
+567 137.65 l
+569.764 137.65 572 139.886 572 142.65 c
+572 176.65 l
+572 179.414 569.764 181.65 567 181.65 c
+45 181.65 l
+42.236 181.65 40 179.414 40 176.65 c
+40 142.65 l
+40 139.886 42.236 137.65 45 137.65 c
+h
+f*
+.043137 .419608 .4 rg
+n 40 137.65 4 44 re f*
+.066667 .094118 .152941 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 56 165.65 Tm (Keep both emails under consideration; confirm current margins and costs, then run a new randomized) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 56 151.35 Tm (test with a no-email holdout before full rollout.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 117.65 Tm (Key limitations & methods) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 98.65 Tm (Historical audience, creative and deliverability may differ today. No direct email-to-email comparison; no unsubscribe or) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 85.65 Tm (other guardrail metrics. Intervals reflect sampling uncertainty only.) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 70.65 Tm (Methods: intention-to-treat; score tests with individual Newcombe CIs and Holm correction; individual Welch CIs for revenue.) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 58 m 572 58 l S
+.215686 .254902 .317647 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 40 44 Tm (Data: Kevin Hillstrom, MineThatData E-Mail Challenge \(2008\)) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 218.444 30 Tm (Code, heatmap and full analysis: https://github.com/rihua-tech/hillstrom-ab-testing) Tj T* ET
+.541176 .6 .658824 RG
+1 w
+n 14 14 584 764 re S
+ 
+endstream
 endobj
 xref
-0 12
+0 11
 0000000000 65535 f 
 0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000408 00000 n 
-0000000623 00000 n 
-0000000808 00000 n 
-0000001027 00000 n 
-0000001096 00000 n 
-0000001411 00000 n 
-0000001471 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000534 00000 n 
+0000000718 00000 n 
+0000000936 00000 n 
+0000001004 00000 n 
+0000001319 00000 n 
+0000001378 00000 n 
 trailer
 <<
 /ID 
 [<acaa91505501b18e50cfc91ffcc7c246><acaa91505501b18e50cfc91ffcc7c246>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 9 0 R
-/Root 8 0 R
-/Size 12
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
 >>
 startxref
-5782
+9441
 %%EOF
