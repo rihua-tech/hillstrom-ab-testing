@@ -90,48 +90,55 @@ def test_readme_headlines_match_accepted_results():
         for row in business["break_even"]
         if row["margin"] == margin
     }
-    economics_rows = []
-    revenue_intervals = []
-    contribution_ranges = []
-    for row in supporting["secondary"]["spend"]:
-        arm = row["arm"]
-        modeled = contribution[arm]
-        economics_rows.append(
-            f"| {labels[arm]} | +${row['estimate']:.2f} | "
-            f"${modeled['net_contribution_usd']:,.0f} | ${break_even[arm]:.2f} |"
+    revenue = {row["arm"]: row for row in supporting["secondary"]["spend"]}
+    economics_columns = [
+        (
+            "Metric (USD)",
+            "Incremental revenue per customer",
+            f"Individual {level:.0%} Welch interval",
+            "Modeled net contribution",
+            "Welch-bound contribution range",
+            "Break-even cost per customer",
         )
+    ]
+    for arm, label in labels.items():
+        row = revenue[arm]
         ci = row["ci"]
-        revenue_intervals.append(
-            f"${ci['low']:.2f}–${ci['high']:.2f} for {labels[arm].lower()}"
-        )
+        modeled = contribution[arm]
         low, high = modeled["welch_bound_scenarios_usd"]
-        contribution_ranges.append(
-            f"${low:,.0f}–${high:,.0f} for {labels[arm].lower()}"
+        economics_columns.append(
+            (
+                label,
+                f"{row['estimate']:+.2f}",
+                f"{ci['low']:.2f}–{ci['high']:.2f}",
+                f"{modeled['net_contribution_usd']:,.0f}",
+                f"{low:,.0f}–{high:,.0f}",
+                f"{break_even[arm]:.2f}",
+            )
         )
+    economics_rows = [
+        "| " + " | ".join(cells) + " |"
+        for cells in zip(*economics_columns, strict=True)
+    ]
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    _, headlines = readme.split("<!-- headlines:start -->")
+    intro, headlines = readme.split("<!-- headlines:start -->")
     headlines, _ = headlines.split("<!-- headlines:end -->")
     randomized = primary["reconciliation"]["total_randomized"]
-    assert f"randomized {randomized:,} customers" in " ".join(readme.split())
+    assert f"experiment with {randomized:,} customers" in " ".join(intro.split())
 
     conversion_table, economics_table = [
         block.splitlines() for block in headlines.split("\n\n") if block.startswith("|")
     ]
     assert f"Individual {level:.0%} CI" in conversion_table[0]
     assert conversion_table[2:] == conversion_rows
-    assert economics_table[2:] == economics_rows
+    assert economics_table[:1] + economics_table[2:] == economics_rows
 
     prose = " ".join(headlines.split())
     assert (
         f"Assume {target:,} comparable customers per strategy, a {margin:.0%} "
         f"contribution margin, and a ${cost:.2f} email cost per customer."
     ) in prose
-    assert (
-        f"individual {level:.0%} Welch revenue intervals are "
-        + " and ".join(revenue_intervals)
-    ) in prose
-    assert "contribution ranges of " + " and ".join(contribution_ranges) in prose
 
 
 def link_at(document, page, x, y):
