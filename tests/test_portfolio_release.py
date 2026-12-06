@@ -64,48 +64,74 @@ def test_readme_headlines_match_accepted_results():
     supporting = read_json("supporting-inference-results.json")
     business = read_json("business-impact-results.json")
     level = 1 - primary["analysis"]["alpha"]
-    labels = ("Mens", "Womens")
-    expected = []
-    for label, row in zip(labels, primary["contrasts"], strict=True):
+    labels = {"M": "Men's email", "W": "Women's email"}
+    rates = {row["arm"]: row["conversion_rate"] for row in primary["arms"]}
+    conversion_rows = [f"| No-email control | {rates['Control']:.2%} | — | — |"]
+    for row in primary["contrasts"]:
+        arm = row["treatment_arm"]
         gain = row["risk_difference"] * 1000
         low = row["ci_95_individual_low"] * 1000
         high = row["ci_95_individual_high"] * 1000
-        expected.append(
-            f"- **Confirmatory conversion, {label}** {gain:+.2f} purchases per "
-            f"1,000 eligible customers (individual {level:.0%} Newcombe CI "
-            f"{low:.2f}–{high:.2f})."
+        conversion_rows.append(
+            f"| {labels[arm]} | {rates[arm]:.2%} | {gain:+.2f} | {low:.2f}–{high:.2f} |"
         )
-    for label, row in zip(labels, supporting["secondary"]["spend"], strict=True):
-        expected.append(
-            f"- **Exploratory revenue, {label}** +${row['estimate']:.4f} per assigned "
-            f"customer (individual {level:.0%} Welch CI "
-            f"${row['ci']['low']:.4f}–${row['ci']['high']:.4f})."
-        )
+
     inputs = business["economic_assumptions"]
     target = inputs["target_customers_per_strategy"]
     margin = inputs["margins"][1]
     cost = inputs["email_costs_usd"][1]
-    m, w = (
-        row
+    contribution = {
+        row["arm"]: row
         for row in business["contribution_scenarios"]
-        if row["margin"] == margin and row["cost_per_customer_usd"] == cost
-    )
-    m_low, m_high = m["welch_bound_scenarios_usd"]
-    w_low, w_high = w["welch_bound_scenarios_usd"]
-    expected.append(
-        f"- **Hypothetical net contribution** At {target:,} customers per strategy, "
-        f"{margin:.0%} margin, and ${cost:.2f} email cost per customer, "
-        f"Mens models ${m['net_contribution_usd']:,.2f} "
-        f"(Welch-bound range ${m_low:,.2f}–${m_high:,.2f}) "
-        f"and Womens ${w['net_contribution_usd']:,.2f} (${w_low:,.2f}–${w_high:,.2f})."
-    )
+        if (row["margin"], row["cost_per_customer_usd"]) == (margin, cost)
+    }
+    break_even = {
+        row["arm"]: row["cost_per_customer_usd"]
+        for row in business["break_even"]
+        if row["margin"] == margin
+    }
+    economics_rows = []
+    revenue_intervals = []
+    contribution_ranges = []
+    for row in supporting["secondary"]["spend"]:
+        arm = row["arm"]
+        modeled = contribution[arm]
+        economics_rows.append(
+            f"| {labels[arm]} | +${row['estimate']:.2f} | "
+            f"${modeled['net_contribution_usd']:,.0f} | ${break_even[arm]:.2f} |"
+        )
+        ci = row["ci"]
+        revenue_intervals.append(
+            f"${ci['low']:.2f}–${ci['high']:.2f} for {labels[arm].lower()}"
+        )
+        low, high = modeled["welch_bound_scenarios_usd"]
+        contribution_ranges.append(
+            f"${low:,.0f}–${high:,.0f} for {labels[arm].lower()}"
+        )
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    intro, headlines = readme.split("<!-- headlines:start -->")
+    _, headlines = readme.split("<!-- headlines:start -->")
     headlines, _ = headlines.split("<!-- headlines:end -->")
     randomized = primary["reconciliation"]["total_randomized"]
-    assert f"randomized {randomized:,} customers" in intro
-    assert headlines.strip().splitlines() == expected
+    assert f"randomized {randomized:,} customers" in " ".join(readme.split())
+
+    conversion_table, economics_table = [
+        block.splitlines() for block in headlines.split("\n\n") if block.startswith("|")
+    ]
+    assert f"Individual {level:.0%} CI" in conversion_table[0]
+    assert conversion_table[2:] == conversion_rows
+    assert economics_table[2:] == economics_rows
+
+    prose = " ".join(headlines.split())
+    assert (
+        f"Assume {target:,} comparable customers per strategy, a {margin:.0%} "
+        f"contribution margin, and a ${cost:.2f} email cost per customer."
+    ) in prose
+    assert (
+        f"individual {level:.0%} Welch revenue intervals are "
+        + " and ".join(revenue_intervals)
+    ) in prose
+    assert "contribution ranges of " + " and ".join(contribution_ranges) in prose
 
 
 def link_at(document, page, x, y):
