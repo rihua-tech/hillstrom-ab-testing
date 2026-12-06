@@ -9,6 +9,8 @@ from shutil import copyfile
 import pypdfium2 as pdfium
 from pypdfium2 import raw as pdfium_raw
 
+from src import generate_business_brief
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 BUSINESS_ARTIFACTS = (
@@ -106,31 +108,53 @@ def test_readme_headlines_match_accepted_results():
     assert headlines.strip().splitlines() == expected
 
 
-def brief_text_and_repository_link(path):
-    with pdfium.PdfDocument(path) as document:
-        assert len(document) == 1
-        page = document[0]
-        assert page.get_size() == (612, 792)
-        link = pdfium_raw.FPDFLink_GetLinkAtPoint(page.raw, 500, 30)
-        assert link, f"No clickable link over the repository footer in {path.name}"
-        action = pdfium_raw.FPDFLink_GetAction(link)
-        assert (
-            action and pdfium_raw.FPDFAction_GetType(action) == pdfium_raw.PDFACTION_URI
-        )
-        size = pdfium_raw.FPDFAction_GetURIPath(document.raw, action, None, 0)
-        uri = create_string_buffer(size)
-        pdfium_raw.FPDFAction_GetURIPath(document.raw, action, uri, size)
-        return page.get_textpage().get_text_range(), uri.value.decode("utf-8")
+def link_at(document, page, x, y):
+    link = pdfium_raw.FPDFLink_GetLinkAtPoint(page.raw, x, y)
+    assert link, f"No clickable link at ({x}, {y})"
+    action = pdfium_raw.FPDFLink_GetAction(link)
+    assert action and pdfium_raw.FPDFAction_GetType(action) == pdfium_raw.PDFACTION_URI
+    size = pdfium_raw.FPDFAction_GetURIPath(document.raw, action, None, 0)
+    uri = create_string_buffer(size)
+    pdfium_raw.FPDFAction_GetURIPath(document.raw, action, uri, size)
+    return uri.value.decode("utf-8")
+
+
+def test_business_brief_default_build_synchronizes_both_copies(tmp_path, monkeypatch):
+    canonical = tmp_path / "reports" / "business-decision-brief.pdf"
+    root_copy = tmp_path / canonical.name
+    monkeypatch.setattr(generate_business_brief, "OUTPUT", canonical)
+    monkeypatch.setattr(generate_business_brief, "ROOT_COPY", root_copy)
+
+    generate_business_brief.main([])
+    expected = canonical.read_bytes()
+    assert root_copy.read_bytes() == expected
+
+    canonical.unlink()
+    root_copy.unlink()
+    temporary = tmp_path / "verify" / "brief.pdf"
+    generate_business_brief.main(["--output", str(temporary)])
+    assert temporary.read_bytes() == expected
+    assert not canonical.exists()
+    assert not root_copy.exists()
 
 
 def test_business_brief_builds_with_one_letter_page_and_accepted_values(tmp_path):
     output = tmp_path / "brief.pdf"
     run_module(tmp_path, "src.generate_business_brief", "--output", str(output))
-    content, repository_link = brief_text_and_repository_link(output)
-    assert (content, repository_link) == brief_text_and_repository_link(
-        REPORTS / "business-decision-brief.pdf"
-    )
-    assert repository_link == "https://github.com/rihua-tech/hillstrom-ab-testing"
+    canonical = REPORTS / "business-decision-brief.pdf"
+    assert output.read_bytes() == canonical.read_bytes()
+    assert (ROOT / canonical.name).read_bytes() == canonical.read_bytes()
+    with pdfium.PdfDocument(output) as document:
+        assert len(document) == 1
+        page = document[0]
+        assert page.get_size() == (612, 792)
+        repository_link = link_at(document, page, 500, 30)
+        assert repository_link == "https://github.com/rihua-tech/hillstrom-ab-testing"
+        assert link_at(document, page, 60, 44) == (
+            "https://blog.minethatdata.com/2008/03/"
+            "minethatdata-e-mail-analytics-and-data.html"
+        )
+        content = page.get_textpage().get_text_range()
     content = " ".join(content.split())
     assert repository_link in content
     assert "Revenue is exploratory and includes $0 spenders." in content

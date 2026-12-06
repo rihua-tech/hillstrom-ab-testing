@@ -8,6 +8,7 @@ No inference is recalculated here.
 import argparse
 import json
 from pathlib import Path
+from shutil import copyfile
 
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import letter
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "reports/business-impact-results.json"
 PRIMARY = ROOT / "reports/primary-inference-results.json"
 OUTPUT = ROOT / "reports/business-decision-brief.pdf"
+ROOT_COPY = ROOT / OUTPUT.name
 REPO_URL = "https://github.com/rihua-tech/hillstrom-ab-testing"
 DATA_URL = (
     "https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html"
@@ -316,21 +318,26 @@ def limits_and_footer(page, y):
 
 
 # ---------------------------------------------------------------- entry point
-def build(results=RESULTS, output=OUTPUT, primary=PRIMARY):
+def build(results=RESULTS, output=None, primary=PRIMARY):
+    """Build the default pair, or write just the explicitly requested output."""
     data = load(results, primary)
-    output = Path(output)
+    sync_root = output is None
+    output = OUTPUT if sync_root else Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    page = Canvas(str(output), pagesize=letter, invariant=1)
+    # Avoid byte differences from platform-specific zlib compression.
+    page = Canvas(str(output), pagesize=letter, invariant=1, pageCompression=0)
     page.setTitle("Business Decision Brief: Hillstrom Email Experiment")
     page.setAuthor("Rihua Van Steenburgh")
-    frame(page)
     y = header(page, data)
     y = experiment(page, y, data)
     y = economics(page, y, data)
     y = recommendation(page, y)
     limits_and_footer(page, y)
+    frame(page)
     page.showPage()
     page.save()
+    if sync_root:
+        copyfile(output, ROOT_COPY)
     return output
 
 
@@ -338,7 +345,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default=RESULTS)
     parser.add_argument("--primary", default=PRIMARY)
-    parser.add_argument("--output", default=OUTPUT)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Write a single PDF to this path. The default build writes both copies.",
+    )
     args = parser.parse_args(argv)
     print(build(args.results, args.output, args.primary))
 

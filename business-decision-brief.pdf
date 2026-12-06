@@ -1,0 +1,325 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
+>> /Border [ 0 0 0 ] /Rect [ 40 40 285.07 53 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/rihua-tech/hillstrom-ab-testing)
+>> /Border [ 0 0 0 ] /Rect [ 218.444 26 572 39 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/Annots [ 4 0 R 5 0 R ] /Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Rihua Van Steenburgh) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Business Decision Brief: Hillstrom Email Experiment) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 8011
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.078431 .152941 .231373 rg
+n 14 660 584 118 re f*
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 40 746 Tm (Marketing Campaign A/B/n Testing) Tj T* ET
+.839216 .894118 .937255 rg
+BT /F2 12.5 Tf 15 TL ET
+BT 1 0 0 1 40 727 Tm (Hillstrom Email Experiment  |  Causal Impact Brief) Tj T* ET
+1 1 1 rg
+BT /F2 17 Tf 20.4 TL ET
+BT 1 0 0 1 40 700 Tm (Both emails increased purchase conversion.) Tj T* ET
+.890196 .92549 .952941 rg
+BT /F1 13 Tf 15.6 TL ET
+BT 1 0 0 1 40 680 Tm (Profitability depends on email cost and margin.) Tj T* ET
+.984314 .941176 .85098 rg
+n
+45 606 m
+567 606 l
+569.764 606 572 608.236 572 611 c
+572 641 l
+572 643.764 569.764 646 567 646 c
+45 646 l
+42.236 646 40 643.764 40 641 c
+40 611 l
+40 608.236 42.236 606 45 606 c
+h
+f*
+.478431 .290196 0 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 54 630 Tm (Historical 2008 randomized experiment  |  64,000 customers  |  3 arms  |  2 weeks) Tj T* ET
+.478431 .290196 0 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 615 Tm (Not evidence of current campaign profitability; validate before rollout.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 586 Tm (1. What did the experiment show?) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 567 Tm (No-email control conversion: 0.57%. Each email is compared with control.) Tj T* ET
+.901961 .94902 .945098 rg
+n
+45 441 m
+293 441 l
+295.764 441 298 443.236 298 446 c
+298 548 l
+298 550.764 295.764 553 293 553 c
+45 553 l
+42.236 553 40 550.764 40 548 c
+40 446 l
+40 443.236 42.236 441 45 441 c
+h
+f*
+.043137 .419608 .4 rg
+n 40 549 258 4 re f*
+.078431 .152941 .231373 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 54 531 Tm (Men's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 27 Tf 32.4 TL ET
+BT 1 0 0 1 54 503 Tm (+6.81) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 136 511 Tm (additional buyers) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 136 499 Tm (per 1,000 assigned customers) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 54 485 Tm (95% CI 5.01 to 8.64  |  conversion 1.25%) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 54 476 m 284 476 l S
+.066667 .094118 .152941 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 54 460 Tm (+$0.77) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 110 460 Tm (revenue gain per assigned customer) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 54 448 Tm (Exploratory 95% CI $0.49 to $1.05) Tj T* ET
+.905882 .933333 .968627 rg
+n
+319 441 m
+567 441 l
+569.764 441 572 443.236 572 446 c
+572 548 l
+572 550.764 569.764 553 567 553 c
+319 553 l
+316.236 553 314 550.764 314 548 c
+314 446 l
+314 443.236 316.236 441 319 441 c
+h
+f*
+.121569 .360784 .6 rg
+n 314 549 258 4 re f*
+.078431 .152941 .231373 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 328 531 Tm (Women's email) Tj T* ET
+.121569 .360784 .6 rg
+BT /F2 27 Tf 32.4 TL ET
+BT 1 0 0 1 328 503 Tm (+3.11) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 410 511 Tm (additional buyers) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 410 499 Tm (per 1,000 assigned customers) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 328 485 Tm (95% CI 1.50 to 4.75  |  conversion 0.88%) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 328 476 m 558 476 l S
+.066667 .094118 .152941 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 328 460 Tm (+$0.42) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 384 460 Tm (revenue gain per assigned customer) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 328 448 Tm (Exploratory 95% CI $0.17 to $0.68) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 424 Tm (Both conversion effects passed Holm-adjusted tests. Revenue is exploratory and includes $0 spenders.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 400.35 Tm (2. When could sending pay off?) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 381.35 Tm (Illustrative contribution per 10,000 assigned customers at 40% margin and $0.05 email cost per customer) Tj T* ET
+.933333 .94902 .960784 rg
+n 40 347.35 532 22 re f*
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 52 354.35 Tm (Email strategy) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 314.8345 354.35 Tm (Net contribution*) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 473.0495 354.35 Tm (Break-even cost\206) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 52 329.35 Tm (Men's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 360.246 329.35 Tm ($2,579) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 298.065 316.35 Tm (Range $1,441 to $3,718) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 527.474 329.35 Tm ($0.31) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 309.35 m 572 309.35 l S
+.066667 .094118 .152941 rg
+BT /F2 11.5 Tf 13.8 TL ET
+BT 1 0 0 1 52 291.35 Tm (Women's email) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 360.246 291.35 Tm ($1,198) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 305.988 278.35 Tm (Range $176 to $2,219) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 13 Tf 15.6 TL ET
+BT 1 0 0 1 527.474 291.35 Tm ($0.17) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 271.35 m 572 271.35 l S
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 257.35 Tm (* Range uses the individual 95% Welch revenue CI bounds. \206 Point-estimate cost per customer. Both exclude fixed costs.) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 245 Tm (Across all 18 cost-and-margin scenarios, 15 have a positive point estimate and 5 have an uncertain sign.) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F2 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 230.65 Tm (Higher costs or lower margins can reverse these results.) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 216.65 Tm (Revenue is customer spending, not profit; actual margins, costs, profit and ROI were not measured.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 194.65 Tm (3. Recommended next step) Tj T* ET
+.901961 .94902 .945098 rg
+n
+45 137.65 m
+567 137.65 l
+569.764 137.65 572 139.886 572 142.65 c
+572 176.65 l
+572 179.414 569.764 181.65 567 181.65 c
+45 181.65 l
+42.236 181.65 40 179.414 40 176.65 c
+40 142.65 l
+40 139.886 42.236 137.65 45 137.65 c
+h
+f*
+.043137 .419608 .4 rg
+n 40 137.65 4 44 re f*
+.066667 .094118 .152941 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 56 165.65 Tm (Keep both emails under consideration; confirm current margins and costs, then run a new randomized) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 56 151.35 Tm (test with a no-email holdout before full rollout.) Tj T* ET
+.078431 .152941 .231373 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 40 117.65 Tm (Key limitations & methods) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 98.65 Tm (Historical audience, creative and deliverability may differ today. No direct email-to-email comparison; no unsubscribe or) Tj T* ET
+.066667 .094118 .152941 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 85.65 Tm (other guardrail metrics. Intervals reflect sampling uncertainty only.) Tj T* ET
+.215686 .254902 .317647 rg
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 40 70.65 Tm (Methods: intention-to-treat; score tests with individual Newcombe CIs and Holm correction; individual Welch CIs for revenue.) Tj T* ET
+.796078 .835294 .87451 RG
+.8 w
+n 40 58 m 572 58 l S
+.215686 .254902 .317647 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 40 44 Tm (Data: Kevin Hillstrom, MineThatData E-Mail Challenge \(2008\)) Tj T* ET
+.043137 .419608 .4 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 218.444 30 Tm (Code, heatmap and full analysis: https://github.com/rihua-tech/hillstrom-ab-testing) Tj T* ET
+.541176 .6 .658824 RG
+1 w
+n 14 14 584 764 re S
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000534 00000 n 
+0000000718 00000 n 
+0000000936 00000 n 
+0000001004 00000 n 
+0000001319 00000 n 
+0000001378 00000 n 
+trailer
+<<
+/ID 
+[<acaa91505501b18e50cfc91ffcc7c246><acaa91505501b18e50cfc91ffcc7c246>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
+>>
+startxref
+9441
+%%EOF

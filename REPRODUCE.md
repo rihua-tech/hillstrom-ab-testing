@@ -119,11 +119,13 @@ git diff --check
 & $python -m src.generate_business_brief --output (Join-Path $out 'brief.pdf')
 ```
 
-To regenerate the portfolio copy deliberately, run
-`python -m src.generate_business_brief` from the repository root. The build
-reads only the accepted business and primary-inference JSON files. Validate the one-page US Letter layout
-and selectable numbers with the PDF test, then render a PNG with
-`pypdfium2` for a visual pass:
+To regenerate the briefs, run `python -m src.generate_business_brief` from
+the repository root with Python 3.12.10 and ReportLab 4.4.10. The build reads
+only the accepted business and primary-inference JSON files. It writes the
+canonical PDF under `reports/` and an identical copy at the repository root.
+Passing `--output` writes a single PDF to the specified path. Validate byte
+equality, the one-page US Letter layout, and selectable numbers with the PDF
+test, then render a PNG with `pypdfium2` for a visual pass:
 
 ```powershell
 $env:HILLSTROM_BRIEF_QA = $out
